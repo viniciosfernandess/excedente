@@ -1,6 +1,6 @@
 """The deployed server: the built site (dist/) plus the live runs of stage 06 (engine/live/window.py).
 
-  GET  /api/live/health          presets, whether Claude is on, spending against the budget
+  GET  /api/live/health          whether live runs are on, presets, whether Claude is on, spending against the budget
   POST /api/live/run             {"preset": id} -> {"job": id}; one run at a time, a short queue behind it
   GET  /api/live/job/<id>        status, progress lines and, when done, the result
   GET  /<anything else>          a file of dist/ (index.html for unknown paths)
@@ -9,7 +9,10 @@ Safety: the Claude key is read on the server only (ANTHROPIC_API_KEY, never sent
 runs have their own ledger and budget (LIVE_BUDGET_USD, default 2.00; over it the heuristic architect takes over);
 one run at a time, at most QUEUE_MAX waiting, one new run per client address every COOLDOWN_S seconds.
 
-Run: PORT=8787 .venv/bin/python -m engine.live.server
+Live runs retrain the four models on the server and peak at about 10.6 GB, over the 8 GB of the Railway Hobby plan, so
+they are off unless LIVE_RUNS=1; without them the server only serves the site (stage 06 plays the recorded replay).
+
+Run: PORT=8787 LIVE_RUNS=1 .venv/bin/python -m engine.live.server
 """
 
 import json
@@ -33,6 +36,7 @@ QUEUE_MAX = 4
 COOLDOWN_S = 60
 MAX_JOBS_KEPT = 40
 BUDGET_USD = float(os.environ.get("LIVE_BUDGET_USD", "2.00"))
+LIVE_RUNS = os.environ.get("LIVE_RUNS") == "1"
 
 
 class Jobs:
@@ -116,9 +120,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         path = self.path.split("?", 1)[0]
         if path == "/api/live/health":
-            return self._json({"ok": True, "presets": list(PRESETS), "claude": JOBS.claude is not None,
+            if JOBS is None:
+                return self._json({"ok": True, "live": False})
+            return self._json({"ok": True, "live": True, "presets": list(PRESETS), "claude": JOBS.claude is not None,
                                "spentUsd": round(spent_usd(LEDGER), 4), "budgetUsd": BUDGET_USD})
-        if path.startswith("/api/live/job/"):
+        if path.startswith("/api/live/job/") and JOBS is not None:
             view = JOBS.view(path.rsplit("/", 1)[-1])
             return self._json(view) if view else self._json({"error": "execução não encontrada"}, HTTPStatus.NOT_FOUND)
         if path.startswith("/api/"):
@@ -128,6 +134,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         if self.path.split("?", 1)[0] != "/api/live/run":
             return self._json({"error": "rota desconhecida"}, HTTPStatus.NOT_FOUND)
+        if JOBS is None:
+            return self._json({"error": "execuções ao vivo desligadas neste servidor"}, HTTPStatus.SERVICE_UNAVAILABLE)
         length = int(self.headers.get("Content-Length") or 0)
         if length > 1024:
             return self._json({"error": "pedido grande demais"}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
@@ -157,9 +165,12 @@ class Handler(BaseHTTPRequestHandler):
 
 def main() -> None:
     global JOBS
-    JOBS = Jobs()
     port = int(os.environ.get("PORT", "8787"))
-    print(f"excedente on :{port} · Claude {'on' if JOBS.claude else 'off (heuristic architect)'} · live budget US$ {BUDGET_USD:.2f}", flush=True)
+    if LIVE_RUNS:
+        JOBS = Jobs()
+        print(f"excedente on :{port} · live runs on · Claude {'on' if JOBS.claude else 'off (heuristic architect)'} · budget US$ {BUDGET_USD:.2f}", flush=True)
+    else:
+        print(f"excedente on :{port} · live runs off (set LIVE_RUNS=1)", flush=True)
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 

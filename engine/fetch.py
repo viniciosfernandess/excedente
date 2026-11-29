@@ -74,7 +74,7 @@ def fetch_ons() -> None:
         for source in ("EOLICA", "FOTOVOLTAICA"):
             name = f"RESTRICAO_COFF_{source}_{year}_{month:02d}.parquet"
             _download(f"{ONS_BUCKET}/restricao_coff_{source.lower()}_tm/{name}", ONS / name)
-            if year == 2026:  # per-plant detail, used by the stage 01 map (analysis/)
+            if year == 2026:  # per-plant detail, used by the stage 01 map (scripts/export_map_data.py)
                 name = f"RESTRICAO_COFF_{source}_DETAIL_{year}_{month:02d}.parquet"
                 _download(f"{ONS_BUCKET}/restricao_coff_{source.lower()}_detail_tm/{name}", ONS / name)
         name = f"ENERGIA_VERTIDA_TURBINAVEL_{year}_{month:02d}.parquet"
@@ -155,7 +155,7 @@ SIDRA = "https://apisidra.ibge.gov.br/values"
 
 
 def fetch_ibge() -> None:
-    """Municipal economy for the consumer agents (engine/market/demand.py): value added by sector (PIB dos
+    """Municipal economy for the consumer agents (engine/market/clients.py): value added by sector (PIB dos
     Municípios, SIDRA table 5938: agriculture 513, industry 517, services 6575, public administration 525),
     population (table 6579) and the municipal mesh (for each municipality's position)."""
     target = DATA / "ibge"
@@ -181,3 +181,4 @@ def fetch_weather(workers: int = 6) -> None:
 if __name__ == "__main__":
     fetch_ons()
     fetch_weather()
+    fetch_ibge()

@@ -3,7 +3,7 @@
  * days, and the log of past days. Nothing here reads data the software could not know at hour t: measured
  * values only up to t, day-ahead forecasts only after their 20:00 issue, and indicative values for later days.
  */
-import type { HourRow, LiveAgent, LiveAgentName, LiveMonthFile, Offer, Overview, ParksFile, ParksMonthFile, UrgentEvent, WeeklyFile } from "../solution/types";
+import type { HourRow, LiveAgent, LiveAgentName, LiveMonthFile, Offer, Overview, ParksFile, ParksMonthFile, UrgentEvent, WeeklyFile } from "./data/types";
 
 export type Period = "today" | "7d" | "30d" | "year";
 
@@ -21,7 +21,7 @@ export const HOME_MWH_PER_MONTH = 0.16;
 
 const GWH = 1000;
 
-export interface Money {
+interface Money {
   revenue: number;
   savings: number;
   guarantee: number;
@@ -101,7 +101,7 @@ export function committedByHour(offers: Offer[] | null, dayKey: string, dayStart
 }
 
 /** R$ per MWh sold over the last days before today: turns expected energy into expected money. */
-export function recentPrices(overview: Overview, today: number, days = 7): { revenue: number; savings: number; saleRate: number } {
+function recentPrices(overview: Overview, today: number, days = 7): { revenue: number; savings: number; saleRate: number } {
   const from = Math.max(0, today - days);
   let rescued = 0;
   let actual = 0;
@@ -156,7 +156,7 @@ export function updatedSurplus(rows: HourRow[], t: number, agent: LiveAgent | un
   return out;
 }
 
-export interface AgentScore {
+interface AgentScore {
   dayAhead: number | null;
   updated: number | null;
 }
@@ -183,7 +183,7 @@ export function agentScore(name: LiveAgentName, agent: LiveAgent, month: LiveMon
 }
 
 /** Expected surplus and sales over future hours: the live forecast (day-ahead where it has none) against what is sold. */
-export function expectedHours(rows: HourRow[], committed: Map<number, number>, t: number, live?: Map<number, number>) {
+function expectedHours(rows: HourRow[], committed: Map<number, number>, t: number, live?: Map<number, number>) {
   let surplus = 0;
   let sold = 0;
   for (const row of rows) {
@@ -240,7 +240,7 @@ export function periodResult(input: PeriodInput): PeriodResult {
 
 // ---------------------------------------------------------------- outlook: rest of today, tomorrow, the day after
 
-export interface Bottleneck {
+interface Bottleneck {
   pool: string;
   mwh: number;
   from: number;

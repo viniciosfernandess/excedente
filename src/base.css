@@ -1,0 +1,77 @@
+:root {
+  --bg: #0d2c58;
+  --panel: rgba(14, 44, 88, 0.6);
+  --panel-strong: rgba(16, 50, 98, 0.9);
+  --line: rgba(120, 230, 255, 0.32);
+  --line-strong: rgba(140, 238, 255, 0.7);
+  --cyan: #4de8ff;
+  --cyan-soft: #a6f6ff;
+  --pink: #ff4f97;
+  --amber: #ffcb47;
+  --text: #eefcff;
+  --muted: #9cc4e2;
+  --glow: 0 0 18px rgba(56, 225, 255, 0.35);
+  --font: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+}
+
+.scene {
+  position: absolute !important;
+  inset: 0;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(160, 240, 255, 0.03) 0 1px, transparent 1px 3px);
+  mix-blend-mode: screen;
+  animation: drift 9s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    background-position: 0 120px;
+  }
+}
+
+.splash {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-family: var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  text-shadow: var(--glow);
+}
+
+.splash--error {
+  color: var(--pink);
+}

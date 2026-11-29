@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { energy, percent } from "../../lib/format";
-import { OFFER_LABEL } from "../../solution/labels";
+import { energy, percent } from "../../shared/format";
+import { OFFER_LABEL } from "../data/labels";
 import { PeriodBars } from "../charts";
 import type { SoftwareContext } from "../context";
 import { dayLogs, parkTotals, PERIODS, periodResult } from "../ops";

@@ -40,7 +40,7 @@ class Windows(unittest.TestCase):
             self.assertLessEqual((end - start).days, 3, preset)  # a short window keeps a live run within minutes
 
     def test_server_presets_match_the_player(self):
-        source = (ROOT / "src" / "software" / "Player.tsx").read_text()
+        source = (ROOT / "src" / "presentation" / "Player.tsx").read_text()
         player = {m[0]: (int(m[1]), int(m[2]), int(m[3])) for m in re.findall(r'id: "(\w+)".*?day: (\d+), hour: (\d+), hours: (\d+)', source)}
         server = {k: ((first - date(2026, 1, 1)).days, hour, hours) for k, (first, hour, hours) in PRESETS.items()}
         self.assertEqual(player, server)

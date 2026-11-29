@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { energy, percent } from "../../lib/format";
-import { REGION_NAME } from "../../solution/labels";
+import { energy, percent } from "../../shared/format";
+import { REGION_NAME } from "../data/labels";
 import type { SoftwareContext } from "../context";
 import { STATE_META, STATE_ORDER, bySeverity, type ParkState } from "../model";
 import { firstDayOf, parkTotals, periodName } from "../ops";

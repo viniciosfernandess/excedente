@@ -1,13 +1,13 @@
-import { energy, percent, power } from "../../lib/format";
-import type { EngineInfo, Horizons } from "../../solution/types";
-import { REGION_NAME } from "../../solution/labels";
+import { energy, percent, power } from "../../shared/format";
+import type { EngineInfo, Horizons } from "../data/types";
+import { REGION_NAME } from "../data/labels";
 import { LiveChart, LiveLegend } from "../charts";
 import { ENGINE_ORDER, type SoftwareContext } from "../context";
 import { DAY_AHEAD_ISSUE_HOUR, firstDayOf, liveUpdate, periodName } from "../ops";
 import { Card, ForecastRows, liveScore, PeriodSwitch } from "../widgets";
 
 /** The weekly Outcome Engine, role by role. */
-export const ROLES: { role: string; hint: string }[] = [
+const ROLES: { role: string; hint: string }[] = [
   { role: "Trava", hint: "volta ao campeão de 2025 se a versão melhorada perder para ele nas últimas 4 semanas fechadas" },
   { role: "Avaliador", hint: "toda segunda mede as últimas 8 semanas nos dois horizontes e aponta onde mais erra" },
   { role: "Arquiteto", hint: "escolhe até 3 mudanças de um catálogo fechado (não escreve código)" },
@@ -336,7 +336,7 @@ export function Forecasts({ ctx }: { ctx: SoftwareContext }) {
 }
 
 /** Weekly day-ahead accuracy of the Outcome champion against the static champion (same weekly retraining). */
-export function WeeklyCurve({ curve, target, width = 520, height = 64 }: { curve: { week: string; outcome: Horizons; static: Horizons }[]; target: number; width?: number; height?: number }) {
+function WeeklyCurve({ curve, target, width = 520, height = 64 }: { curve: { week: string; outcome: Horizons; static: Horizons }[]; target: number; width?: number; height?: number }) {
   const values = curve.flatMap((w) => [w.outcome.dayAhead, w.static.dayAhead]);
   const min = Math.min(...values, target) - 0.01;
   const max = Math.max(...values, target) + 0.01;

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { energy, money, percent, pricePerMwh } from "../lib/format";
-import { dateOf, monthOf, useMonthFile } from "../solution/data";
-import { OFFER_COLOR, OFFER_HINT, OFFER_LABEL, poolLabel, REGION_NAME } from "../solution/labels";
-import { useFollowReplay } from "../solution/replay";
-import type { Client, MeterFile, Offer, Overview, UrgentEvent, Zone } from "../solution/types";
+import { energy, money, percent, pricePerMwh } from "../shared/format";
+import { dateOf, monthOf, useMonthFile } from "../software/data/load";
+import { OFFER_COLOR, OFFER_HINT, OFFER_LABEL, poolLabel, REGION_NAME } from "../software/data/labels";
+import { useFollowReplay } from "../software/data/replay";
+import type { Client, MeterFile, Offer, Overview, UrgentEvent, Zone } from "../software/data/types";
 
 type Tab = "agenda" | "ofertas" | "aovivo" | "automacao" | "fatura";
 const TABS: { id: Tab; label: string }[] = [

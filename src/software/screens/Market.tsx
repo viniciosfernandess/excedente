@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import { energy, money, power, pricePerMwh } from "../../lib/format";
-import { useMonthFile } from "../../solution/data";
-import { KIND_ICON, OFFER_COLOR, OFFER_HINT, OFFER_LABEL, REGION_NAME } from "../../solution/labels";
-import type { MeterFile, Offer, OfferKind } from "../../solution/types";
+import { energy, money, power, pricePerMwh } from "../../shared/format";
+import { useMonthFile } from "../data/load";
+import { KIND_ICON, OFFER_COLOR, OFFER_HINT, OFFER_LABEL, REGION_NAME } from "../data/labels";
+import type { MeterFile, Offer, OfferKind } from "../data/types";
 import { Meter } from "../charts";
 import type { SoftwareContext } from "../context";
 import { DAY_AHEAD_ISSUE_HOUR, firstDayOf, periodName, sumDays } from "../ops";

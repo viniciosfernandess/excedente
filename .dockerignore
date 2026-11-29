@@ -3,8 +3,7 @@
 node_modules
 dist
 data
-analysis
-docs
+scripts
 tests
 .claude
 **/__pycache__
