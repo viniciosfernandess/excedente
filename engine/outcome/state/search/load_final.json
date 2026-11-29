@@ -1,0 +1,96 @@
+{
+ "engine": "load",
+ "startVersion": 3,
+ "start": {
+  "config": {
+   "features": [
+    "hour",
+    "dow",
+    "month",
+    "doy_sin",
+    "doy_cos",
+    "holiday",
+    "weekend",
+    "temperature",
+    "radiation",
+    "cloud",
+    "load_d2",
+    "load_mean7",
+    "subsystem_code",
+    "ons_load_fc"
+   ],
+   "learning_rate": 0.08,
+   "max_iter": 300,
+   "max_leaf_nodes": 31
+  },
+  "months": [
+   0.96739753903897,
+   0.9691353312061255,
+   0.9759729395892067,
+   0.9759215080685076,
+   0.9739528728053638,
+   0.9697698094482657
+  ],
+  "mean": 0.972
+ },
+ "candidates": [
+  {
+   "change": "+load_last+load_d1",
+   "mean": 0.9755,
+   "monthsWon": 6
+  },
+  {
+   "change": "loss=abs",
+   "mean": 0.9687,
+   "monthsWon": 0
+  },
+  {
+   "change": "+recent+abs",
+   "mean": 0.9711,
+   "monthsWon": 3
+  }
+ ],
+ "best": {
+  "change": "+load_last+load_d1",
+  "config": {
+   "features": [
+    "hour",
+    "dow",
+    "month",
+    "doy_sin",
+    "doy_cos",
+    "holiday",
+    "weekend",
+    "temperature",
+    "radiation",
+    "cloud",
+    "load_d2",
+    "load_mean7",
+    "subsystem_code",
+    "ons_load_fc",
+    "load_last",
+    "load_d1"
+   ],
+   "learning_rate": 0.08,
+   "max_iter": 300,
+   "max_leaf_nodes": 31
+  },
+  "months": [
+   0.9739723018934128,
+   0.9728662669422923,
+   0.97601980159129,
+   0.9789748687432976,
+   0.976606314839167,
+   0.9743050995880604
+  ],
+  "mean": 0.9755,
+  "exam": {
+   "accuracy": 0.9664317123157495
+  }
+ },
+ "examStart": {
+  "accuracy": 0.9610615826651637
+ },
+ "promoted": 4,
+ "seconds": 194
+}

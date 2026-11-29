@@ -1,0 +1,22 @@
+node_modules
+dist
+.venv
+# Raw downloads: engine/fetch.py rebuilds them (ONS, IBGE, weather)
+data/ons/
+data/ibge/
+.DS_Store
+data/engine/
+data/weather/
+data/*.log
+# Outcome results are kept (champions, weekly cycles, API ledger); the week-by-week forecasts are rebuilt by the replay
+engine/outcome/state/weekly/forecasts/
+__pycache__/
+
+# Local secrets (never commit)
+.env.local
+.env*.local
+
+# Local tooling and build caches
+.claude/
+tsconfig.tsbuildinfo
+*.pyc

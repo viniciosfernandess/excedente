@@ -1,0 +1,1834 @@
+{
+ "engine": "surplus",
+ "startVersion": 3,
+ "searchMonths": [
+  "2025-05",
+  "2025-06",
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10"
+ ],
+ "exam": "2025-11..2026-01",
+ "start": {
+  "config": {
+   "features": [
+    "hour",
+    "dow",
+    "month",
+    "holiday",
+    "potential_fc_total",
+    "wind_fc_total",
+    "solar_fc_total",
+    "load_fc_total",
+    "load_fc_NE",
+    "net_fc",
+    "ene_d2",
+    "ene_mean7",
+    "ene_d1",
+    "ene_last",
+    "grid_d1",
+    "grid_last",
+    "prog_ren",
+    "prog_hydro_tot",
+    "prog_thermal_tot",
+    "prog_total",
+    "gap_ren",
+    "prog_minus_load",
+    "prog_ren_share",
+    "prog_wind_NE",
+    "prog_solar_NE",
+    "prog_hydro_SE",
+    "prog_hydro_N",
+    "prog_hydro_NE",
+    "gap_NE",
+    "gap_SE",
+    "ons_cut_tot",
+    "ons_cut_NE",
+    "ons_cut_SE",
+    "ons_fc_tot",
+    "dessem_tot",
+    "spill_d1",
+    "spill_last",
+    "spill_mean7",
+    "ena_pct_NE",
+    "ena_pct_SE",
+    "ear_pct_SE",
+    "ear_pct_NE",
+    "export_last",
+    "export_mean7"
+   ],
+   "learning_rate": 0.05,
+   "max_iter": 500,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 20,
+   "target": "total",
+   "loss": "absolute_error",
+   "ratio": true
+  },
+  "months": [
+   0.396365198270214,
+   0.6812951988779012,
+   0.7412576500640902,
+   0.7717270836866971,
+   0.8268729397377901,
+   0.8250606610421842
+  ],
+  "mean": 0.7071,
+  "exam": {
+   "accuracy": 0.6753581747420749,
+   "operationalAccuracy": 0.806527062955439,
+   "eneAccuracy": 0.48733345853592436,
+   "firmReliability": 0.9754409267826246,
+   "firmShareOfForecast": 0.29924787924206736
+  }
+ },
+ "best": {
+  "config": {
+   "features": [
+    "hour",
+    "dow",
+    "month",
+    "holiday",
+    "potential_fc_total",
+    "wind_fc_total",
+    "solar_fc_total",
+    "load_fc_total",
+    "load_fc_NE",
+    "net_fc",
+    "ene_d2",
+    "ene_mean7",
+    "ene_d1",
+    "ene_last",
+    "grid_d1",
+    "grid_last",
+    "prog_ren",
+    "prog_hydro_tot",
+    "prog_thermal_tot",
+    "prog_total",
+    "gap_ren",
+    "prog_minus_load",
+    "prog_ren_share",
+    "prog_wind_NE",
+    "prog_solar_NE",
+    "prog_hydro_SE",
+    "prog_hydro_NE",
+    "gap_NE",
+    "gap_SE",
+    "ons_cut_tot",
+    "ons_cut_NE",
+    "ons_cut_SE",
+    "ons_fc_tot",
+    "dessem_tot",
+    "spill_d1",
+    "spill_last",
+    "spill_mean7",
+    "ena_pct_NE",
+    "ena_pct_SE",
+    "ear_pct_SE",
+    "ear_pct_NE",
+    "export_last",
+    "export_mean7",
+    "devren_last_tot",
+    "cmo_min"
+   ],
+   "learning_rate": 0.05,
+   "max_iter": 500,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 20,
+   "target": "total",
+   "loss": "absolute_error",
+   "ratio": true
+  },
+  "months": [
+   0.5308898995716288,
+   0.6930369032537834,
+   0.7245758733345531,
+   0.7711026664451123,
+   0.8330669204161584,
+   0.8292235062169087
+  ],
+  "mean": 0.7303,
+  "exam": {
+   "accuracy": 0.6608993178878368,
+   "operationalAccuracy": 0.806527062955439,
+   "eneAccuracy": 0.42928023523182,
+   "firmReliability": 0.9754409267826246,
+   "firmShareOfForecast": 0.2782521449561091
+  }
+ },
+ "history": [
+  {
+   "round": 1,
+   "tried": [
+    {
+     "change": "+ cmo_min",
+     "score": 0.7146,
+     "gain": 0.0075,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ cmo_mean",
+     "score": 0.7014,
+     "gain": -0.0057,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ cmo_NE",
+     "score": 0.7066,
+     "gain": -0.0005,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ cmo_SE",
+     "score": 0.7022,
+     "gain": -0.0049,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ cmo_S",
+     "score": 0.7022,
+     "gain": -0.0049,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ cmo_N",
+     "score": 0.7103,
+     "gain": 0.0032,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ prog_inflex_tot",
+     "score": 0.7132,
+     "gain": 0.0061,
+     "monthsWon": 5
+    },
+    {
+     "change": "+ prog_export_tot",
+     "score": 0.7024,
+     "gain": -0.0047,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ netx_last_NE",
+     "score": 0.7047,
+     "gain": -0.0024,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ netx_mean7_NE",
+     "score": 0.7056,
+     "gain": -0.0015,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ netx_last_N",
+     "score": 0.6948,
+     "gain": -0.0123,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ netx_mean7_N",
+     "score": 0.7019,
+     "gain": -0.0052,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ devren_d1_NE",
+     "score": 0.705,
+     "gain": -0.0021,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_last_NE",
+     "score": 0.7154,
+     "gain": 0.0083,
+     "monthsWon": 4
+    },
+    {
+     "change": "+ devren_mean7_NE",
+     "score": 0.6993,
+     "gain": -0.0078,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ devren_last_SE",
+     "score": 0.702,
+     "gain": -0.0051,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_mean7_SE",
+     "score": 0.7051,
+     "gain": -0.0019,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_last_tot",
+     "score": 0.7181,
+     "gain": 0.011,
+     "monthsWon": 4
+    },
+    {
+     "change": "+ devren_mean7_tot",
+     "score": 0.7028,
+     "gain": -0.0043,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ export_prog",
+     "score": 0.7071,
+     "gain": 0.0,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ spill_d2",
+     "score": 0.7049,
+     "gain": -0.0022,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ dessem_NE",
+     "score": 0.703,
+     "gain": -0.0041,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ dessem_SE",
+     "score": 0.7029,
+     "gain": -0.0042,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ pot_fc_NE",
+     "score": 0.7106,
+     "gain": 0.0035,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ pot_fc_SE",
+     "score": 0.7104,
+     "gain": 0.0033,
+     "monthsWon": 4
+    },
+    {
+     "change": "+ prog_inflex_tot",
+     "score": 0.7132,
+     "gain": 0.0061,
+     "monthsWon": 5
+    },
+    {
+     "change": "+ prog_export_tot",
+     "score": 0.7024,
+     "gain": -0.0047,
+     "monthsWon": 3
+    },
+    {
+     "change": "- dow",
+     "score": 0.7044,
+     "gain": -0.0027,
+     "monthsWon": 2
+    },
+    {
+     "change": "- month",
+     "score": 0.7106,
+     "gain": 0.0035,
+     "monthsWon": 1
+    },
+    {
+     "change": "- holiday",
+     "score": 0.7107,
+     "gain": 0.0036,
+     "monthsWon": 2
+    },
+    {
+     "change": "- wind_fc_total",
+     "score": 0.7047,
+     "gain": -0.0024,
+     "monthsWon": 4
+    },
+    {
+     "change": "- solar_fc_total",
+     "score": 0.6995,
+     "gain": -0.0076,
+     "monthsWon": 2
+    },
+    {
+     "change": "- load_fc_total",
+     "score": 0.7073,
+     "gain": 0.0002,
+     "monthsWon": 1
+    },
+    {
+     "change": "- load_fc_NE",
+     "score": 0.704,
+     "gain": -0.0031,
+     "monthsWon": 2
+    },
+    {
+     "change": "- net_fc",
+     "score": 0.7119,
+     "gain": 0.0048,
+     "monthsWon": 2
+    },
+    {
+     "change": "- ene_d2",
+     "score": 0.7044,
+     "gain": -0.0027,
+     "monthsWon": 2
+    },
+    {
+     "change": "- ene_mean7",
+     "score": 0.7044,
+     "gain": -0.0027,
+     "monthsWon": 2
+    },
+    {
+     "change": "- ene_d1",
+     "score": 0.7105,
+     "gain": 0.0034,
+     "monthsWon": 4
+    },
+    {
+     "change": "- ene_last",
+     "score": 0.7092,
+     "gain": 0.0021,
+     "monthsWon": 4
+    },
+    {
+     "change": "- grid_d1",
+     "score": 0.7059,
+     "gain": -0.0012,
+     "monthsWon": 2
+    },
+    {
+     "change": "- grid_last",
+     "score": 0.6981,
+     "gain": -0.009,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_ren",
+     "score": 0.7103,
+     "gain": 0.0032,
+     "monthsWon": 2
+    },
+    {
+     "change": "- prog_hydro_tot",
+     "score": 0.7039,
+     "gain": -0.0032,
+     "monthsWon": 3
+    },
+    {
+     "change": "- prog_thermal_tot",
+     "score": 0.7027,
+     "gain": -0.0044,
+     "monthsWon": 3
+    },
+    {
+     "change": "- prog_total",
+     "score": 0.7126,
+     "gain": 0.0056,
+     "monthsWon": 3
+    },
+    {
+     "change": "- gap_ren",
+     "score": 0.7073,
+     "gain": 0.0002,
+     "monthsWon": 2
+    },
+    {
+     "change": "- prog_minus_load",
+     "score": 0.6966,
+     "gain": -0.0105,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_ren_share",
+     "score": 0.7021,
+     "gain": -0.005,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_wind_NE",
+     "score": 0.6958,
+     "gain": -0.0113,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_solar_NE",
+     "score": 0.7027,
+     "gain": -0.0044,
+     "monthsWon": 2
+    },
+    {
+     "change": "- prog_hydro_SE",
+     "score": 0.7007,
+     "gain": -0.0064,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_hydro_N",
+     "score": 0.6994,
+     "gain": -0.0077,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_hydro_NE",
+     "score": 0.6974,
+     "gain": -0.0097,
+     "monthsWon": 1
+    },
+    {
+     "change": "- gap_NE",
+     "score": 0.7064,
+     "gain": -0.0007,
+     "monthsWon": 3
+    },
+    {
+     "change": "- gap_SE",
+     "score": 0.7027,
+     "gain": -0.0044,
+     "monthsWon": 1
+    },
+    {
+     "change": "half_life=90",
+     "score": 0.7005,
+     "gain": -0.0066,
+     "monthsWon": 2
+    },
+    {
+     "change": "half_life=180",
+     "score": 0.6985,
+     "gain": -0.0086,
+     "monthsWon": 0
+    },
+    {
+     "change": "learning_rate=0.03",
+     "score": 0.7038,
+     "gain": -0.0033,
+     "monthsWon": 2
+    },
+    {
+     "change": "learning_rate=0.08",
+     "score": 0.6985,
+     "gain": -0.0086,
+     "monthsWon": 1
+    },
+    {
+     "change": "learning_rate=0.12",
+     "score": 0.6894,
+     "gain": -0.0177,
+     "monthsWon": 1
+    },
+    {
+     "change": "max_iter=300",
+     "score": 0.7077,
+     "gain": 0.0006,
+     "monthsWon": 4
+    },
+    {
+     "change": "max_iter=800",
+     "score": 0.7069,
+     "gain": -0.0002,
+     "monthsWon": 1
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "score": 0.6978,
+     "gain": -0.0093,
+     "monthsWon": 3
+    },
+    {
+     "change": "max_leaf_nodes=63",
+     "score": 0.71,
+     "gain": 0.0029,
+     "monthsWon": 2
+    },
+    {
+     "change": "max_leaf_nodes=127",
+     "score": 0.7075,
+     "gain": 0.0004,
+     "monthsWon": 3
+    },
+    {
+     "change": "min_samples_leaf=40",
+     "score": 0.709,
+     "gain": 0.0019,
+     "monthsWon": 3
+    },
+    {
+     "change": "min_samples_leaf=100",
+     "score": 0.7142,
+     "gain": 0.0071,
+     "monthsWon": 2
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "score": 0.7058,
+     "gain": -0.0013,
+     "monthsWon": 1
+    },
+    {
+     "change": "l2=1.0",
+     "score": 0.7082,
+     "gain": 0.0011,
+     "monthsWon": 2
+    },
+    {
+     "change": "l2=5.0",
+     "score": 0.7014,
+     "gain": -0.0057,
+     "monthsWon": 1
+    }
+   ],
+   "kept": "+ devren_last_tot"
+  },
+  {
+   "round": 2,
+   "tried": [
+    {
+     "change": "+ cmo_min",
+     "score": 0.7225,
+     "gain": 0.0044,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ cmo_mean",
+     "score": 0.7187,
+     "gain": 0.0006,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ cmo_NE",
+     "score": 0.7205,
+     "gain": 0.0024,
+     "monthsWon": 4
+    },
+    {
+     "change": "+ cmo_SE",
+     "score": 0.7107,
+     "gain": -0.0074,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ cmo_S",
+     "score": 0.7112,
+     "gain": -0.0069,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ cmo_N",
+     "score": 0.7227,
+     "gain": 0.0046,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ prog_inflex_tot",
+     "score": 0.7197,
+     "gain": 0.0016,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ prog_export_tot",
+     "score": 0.7161,
+     "gain": -0.002,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ netx_last_NE",
+     "score": 0.7068,
+     "gain": -0.0113,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ netx_mean7_NE",
+     "score": 0.7147,
+     "gain": -0.0034,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ netx_last_N",
+     "score": 0.7104,
+     "gain": -0.0077,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ netx_mean7_N",
+     "score": 0.7138,
+     "gain": -0.0043,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_d1_NE",
+     "score": 0.7113,
+     "gain": -0.0068,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ devren_last_NE",
+     "score": 0.7138,
+     "gain": -0.0043,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ devren_mean7_NE",
+     "score": 0.7113,
+     "gain": -0.0068,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ devren_last_SE",
+     "score": 0.7178,
+     "gain": -0.0003,
+     "monthsWon": 4
+    },
+    {
+     "change": "+ devren_mean7_SE",
+     "score": 0.7213,
+     "gain": 0.0032,
+     "monthsWon": 4
+    },
+    {
+     "change": "+ devren_mean7_tot",
+     "score": 0.7162,
+     "gain": -0.0019,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ export_prog",
+     "score": 0.7181,
+     "gain": -0.0,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ spill_d2",
+     "score": 0.7173,
+     "gain": -0.0008,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ dessem_NE",
+     "score": 0.719,
+     "gain": 0.0009,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ dessem_SE",
+     "score": 0.7168,
+     "gain": -0.0013,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ pot_fc_NE",
+     "score": 0.7169,
+     "gain": -0.0012,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ pot_fc_SE",
+     "score": 0.7093,
+     "gain": -0.0088,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ prog_inflex_tot",
+     "score": 0.7197,
+     "gain": 0.0016,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ prog_export_tot",
+     "score": 0.7161,
+     "gain": -0.002,
+     "monthsWon": 2
+    },
+    {
+     "change": "- dow",
+     "score": 0.7191,
+     "gain": 0.001,
+     "monthsWon": 3
+    },
+    {
+     "change": "- month",
+     "score": 0.7163,
+     "gain": -0.0018,
+     "monthsWon": 1
+    },
+    {
+     "change": "- holiday",
+     "score": 0.7182,
+     "gain": 0.0001,
+     "monthsWon": 4
+    },
+    {
+     "change": "- wind_fc_total",
+     "score": 0.7187,
+     "gain": 0.0006,
+     "monthsWon": 2
+    },
+    {
+     "change": "- solar_fc_total",
+     "score": 0.7222,
+     "gain": 0.0041,
+     "monthsWon": 4
+    },
+    {
+     "change": "- load_fc_total",
+     "score": 0.7195,
+     "gain": 0.0014,
+     "monthsWon": 3
+    },
+    {
+     "change": "- load_fc_NE",
+     "score": 0.7155,
+     "gain": -0.0026,
+     "monthsWon": 1
+    },
+    {
+     "change": "- net_fc",
+     "score": 0.7231,
+     "gain": 0.005,
+     "monthsWon": 4
+    },
+    {
+     "change": "- ene_d2",
+     "score": 0.7146,
+     "gain": -0.0035,
+     "monthsWon": 1
+    },
+    {
+     "change": "- ene_mean7",
+     "score": 0.7045,
+     "gain": -0.0136,
+     "monthsWon": 0
+    },
+    {
+     "change": "- ene_d1",
+     "score": 0.7108,
+     "gain": -0.0073,
+     "monthsWon": 2
+    },
+    {
+     "change": "- ene_last",
+     "score": 0.7175,
+     "gain": -0.0006,
+     "monthsWon": 2
+    },
+    {
+     "change": "- grid_d1",
+     "score": 0.7133,
+     "gain": -0.0048,
+     "monthsWon": 2
+    },
+    {
+     "change": "- grid_last",
+     "score": 0.7119,
+     "gain": -0.0062,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_ren",
+     "score": 0.7112,
+     "gain": -0.0069,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_hydro_tot",
+     "score": 0.7136,
+     "gain": -0.0045,
+     "monthsWon": 2
+    },
+    {
+     "change": "- prog_thermal_tot",
+     "score": 0.7133,
+     "gain": -0.0048,
+     "monthsWon": 2
+    },
+    {
+     "change": "- prog_total",
+     "score": 0.7168,
+     "gain": -0.0013,
+     "monthsWon": 3
+    },
+    {
+     "change": "- gap_ren",
+     "score": 0.715,
+     "gain": -0.0031,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_minus_load",
+     "score": 0.7112,
+     "gain": -0.0069,
+     "monthsWon": 4
+    },
+    {
+     "change": "- prog_ren_share",
+     "score": 0.7142,
+     "gain": -0.0039,
+     "monthsWon": 3
+    },
+    {
+     "change": "- prog_wind_NE",
+     "score": 0.7148,
+     "gain": -0.0033,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_solar_NE",
+     "score": 0.7199,
+     "gain": 0.0018,
+     "monthsWon": 4
+    },
+    {
+     "change": "- prog_hydro_SE",
+     "score": 0.7215,
+     "gain": 0.0034,
+     "monthsWon": 3
+    },
+    {
+     "change": "- prog_hydro_N",
+     "score": 0.7239,
+     "gain": 0.0058,
+     "monthsWon": 5
+    },
+    {
+     "change": "- prog_hydro_NE",
+     "score": 0.7088,
+     "gain": -0.0093,
+     "monthsWon": 1
+    },
+    {
+     "change": "- gap_NE",
+     "score": 0.7065,
+     "gain": -0.0116,
+     "monthsWon": 2
+    },
+    {
+     "change": "- gap_SE",
+     "score": 0.717,
+     "gain": -0.0011,
+     "monthsWon": 1
+    },
+    {
+     "change": "half_life=90",
+     "score": 0.71,
+     "gain": -0.0081,
+     "monthsWon": 1
+    },
+    {
+     "change": "half_life=180",
+     "score": 0.7163,
+     "gain": -0.0018,
+     "monthsWon": 2
+    },
+    {
+     "change": "learning_rate=0.03",
+     "score": 0.716,
+     "gain": -0.0021,
+     "monthsWon": 2
+    },
+    {
+     "change": "learning_rate=0.08",
+     "score": 0.7089,
+     "gain": -0.0092,
+     "monthsWon": 1
+    },
+    {
+     "change": "learning_rate=0.12",
+     "score": 0.7083,
+     "gain": -0.0098,
+     "monthsWon": 1
+    },
+    {
+     "change": "max_iter=300",
+     "score": 0.7179,
+     "gain": -0.0002,
+     "monthsWon": 2
+    },
+    {
+     "change": "max_iter=800",
+     "score": 0.7185,
+     "gain": 0.0004,
+     "monthsWon": 4
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "score": 0.7121,
+     "gain": -0.006,
+     "monthsWon": 2
+    },
+    {
+     "change": "max_leaf_nodes=63",
+     "score": 0.7128,
+     "gain": -0.0053,
+     "monthsWon": 2
+    },
+    {
+     "change": "max_leaf_nodes=127",
+     "score": 0.7077,
+     "gain": -0.0104,
+     "monthsWon": 0
+    },
+    {
+     "change": "min_samples_leaf=40",
+     "score": 0.7195,
+     "gain": 0.0014,
+     "monthsWon": 3
+    },
+    {
+     "change": "min_samples_leaf=100",
+     "score": 0.7149,
+     "gain": -0.0032,
+     "monthsWon": 3
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "score": 0.7049,
+     "gain": -0.0132,
+     "monthsWon": 0
+    },
+    {
+     "change": "l2=1.0",
+     "score": 0.7071,
+     "gain": -0.011,
+     "monthsWon": 0
+    },
+    {
+     "change": "l2=5.0",
+     "score": 0.7071,
+     "gain": -0.011,
+     "monthsWon": 1
+    }
+   ],
+   "kept": "- prog_hydro_N"
+  },
+  {
+   "round": 3,
+   "tried": [
+    {
+     "change": "+ cmo_min",
+     "score": 0.7303,
+     "gain": 0.0064,
+     "monthsWon": 4
+    },
+    {
+     "change": "+ cmo_mean",
+     "score": 0.7113,
+     "gain": -0.0126,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ cmo_NE",
+     "score": 0.7186,
+     "gain": -0.0053,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ cmo_SE",
+     "score": 0.7164,
+     "gain": -0.0075,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ cmo_S",
+     "score": 0.7265,
+     "gain": 0.0026,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ cmo_N",
+     "score": 0.7303,
+     "gain": 0.0064,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ prog_inflex_tot",
+     "score": 0.7209,
+     "gain": -0.003,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ prog_export_tot",
+     "score": 0.7212,
+     "gain": -0.0027,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ netx_last_NE",
+     "score": 0.7145,
+     "gain": -0.0094,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ netx_mean7_NE",
+     "score": 0.72,
+     "gain": -0.0039,
+     "monthsWon": 4
+    },
+    {
+     "change": "+ netx_last_N",
+     "score": 0.7077,
+     "gain": -0.0162,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ netx_mean7_N",
+     "score": 0.7224,
+     "gain": -0.0015,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_d1_NE",
+     "score": 0.7166,
+     "gain": -0.0073,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ devren_last_NE",
+     "score": 0.719,
+     "gain": -0.0049,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ devren_mean7_NE",
+     "score": 0.7177,
+     "gain": -0.0062,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ devren_last_SE",
+     "score": 0.7188,
+     "gain": -0.0051,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ devren_mean7_SE",
+     "score": 0.7195,
+     "gain": -0.0044,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_mean7_tot",
+     "score": 0.7151,
+     "gain": -0.0088,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ export_prog",
+     "score": 0.7239,
+     "gain": 0.0,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ spill_d2",
+     "score": 0.7166,
+     "gain": -0.0073,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ dessem_NE",
+     "score": 0.7226,
+     "gain": -0.0013,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ dessem_SE",
+     "score": 0.7229,
+     "gain": -0.001,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ pot_fc_NE",
+     "score": 0.7209,
+     "gain": -0.003,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ pot_fc_SE",
+     "score": 0.7159,
+     "gain": -0.008,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ prog_inflex_tot",
+     "score": 0.7209,
+     "gain": -0.003,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ prog_export_tot",
+     "score": 0.7212,
+     "gain": -0.0027,
+     "monthsWon": 1
+    },
+    {
+     "change": "- dow",
+     "score": 0.7158,
+     "gain": -0.0081,
+     "monthsWon": 0
+    },
+    {
+     "change": "- month",
+     "score": 0.7241,
+     "gain": 0.0002,
+     "monthsWon": 2
+    },
+    {
+     "change": "- holiday",
+     "score": 0.7227,
+     "gain": -0.0012,
+     "monthsWon": 2
+    },
+    {
+     "change": "- wind_fc_total",
+     "score": 0.7171,
+     "gain": -0.0068,
+     "monthsWon": 1
+    },
+    {
+     "change": "- solar_fc_total",
+     "score": 0.7217,
+     "gain": -0.0022,
+     "monthsWon": 1
+    },
+    {
+     "change": "- load_fc_total",
+     "score": 0.7191,
+     "gain": -0.0048,
+     "monthsWon": 0
+    },
+    {
+     "change": "- load_fc_NE",
+     "score": 0.7129,
+     "gain": -0.011,
+     "monthsWon": 1
+    },
+    {
+     "change": "- net_fc",
+     "score": 0.72,
+     "gain": -0.0039,
+     "monthsWon": 2
+    },
+    {
+     "change": "- ene_d2",
+     "score": 0.7141,
+     "gain": -0.0098,
+     "monthsWon": 1
+    },
+    {
+     "change": "- ene_mean7",
+     "score": 0.7132,
+     "gain": -0.0107,
+     "monthsWon": 1
+    },
+    {
+     "change": "- ene_d1",
+     "score": 0.7144,
+     "gain": -0.0095,
+     "monthsWon": 1
+    },
+    {
+     "change": "- ene_last",
+     "score": 0.7184,
+     "gain": -0.0055,
+     "monthsWon": 2
+    },
+    {
+     "change": "- grid_d1",
+     "score": 0.7226,
+     "gain": -0.0013,
+     "monthsWon": 2
+    },
+    {
+     "change": "- grid_last",
+     "score": 0.7144,
+     "gain": -0.0095,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_ren",
+     "score": 0.7101,
+     "gain": -0.0138,
+     "monthsWon": 0
+    },
+    {
+     "change": "- prog_hydro_tot",
+     "score": 0.7182,
+     "gain": -0.0057,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_thermal_tot",
+     "score": 0.7234,
+     "gain": -0.0005,
+     "monthsWon": 3
+    },
+    {
+     "change": "- prog_total",
+     "score": 0.7229,
+     "gain": -0.001,
+     "monthsWon": 2
+    },
+    {
+     "change": "- gap_ren",
+     "score": 0.711,
+     "gain": -0.0129,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_minus_load",
+     "score": 0.716,
+     "gain": -0.0079,
+     "monthsWon": 2
+    },
+    {
+     "change": "- prog_ren_share",
+     "score": 0.7153,
+     "gain": -0.0086,
+     "monthsWon": 2
+    },
+    {
+     "change": "- prog_wind_NE",
+     "score": 0.7093,
+     "gain": -0.0146,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_solar_NE",
+     "score": 0.72,
+     "gain": -0.0039,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_hydro_SE",
+     "score": 0.7163,
+     "gain": -0.0076,
+     "monthsWon": 2
+    },
+    {
+     "change": "- prog_hydro_NE",
+     "score": 0.7175,
+     "gain": -0.0064,
+     "monthsWon": 2
+    },
+    {
+     "change": "- gap_NE",
+     "score": 0.7179,
+     "gain": -0.006,
+     "monthsWon": 2
+    },
+    {
+     "change": "- gap_SE",
+     "score": 0.7231,
+     "gain": -0.0008,
+     "monthsWon": 3
+    },
+    {
+     "change": "half_life=90",
+     "score": 0.7148,
+     "gain": -0.0091,
+     "monthsWon": 1
+    },
+    {
+     "change": "half_life=180",
+     "score": 0.7164,
+     "gain": -0.0075,
+     "monthsWon": 0
+    },
+    {
+     "change": "learning_rate=0.03",
+     "score": 0.7196,
+     "gain": -0.0043,
+     "monthsWon": 1
+    },
+    {
+     "change": "learning_rate=0.08",
+     "score": 0.7172,
+     "gain": -0.0067,
+     "monthsWon": 1
+    },
+    {
+     "change": "learning_rate=0.12",
+     "score": 0.7098,
+     "gain": -0.0141,
+     "monthsWon": 1
+    },
+    {
+     "change": "max_iter=300",
+     "score": 0.7229,
+     "gain": -0.001,
+     "monthsWon": 3
+    },
+    {
+     "change": "max_iter=800",
+     "score": 0.7234,
+     "gain": -0.0005,
+     "monthsWon": 2
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "score": 0.7178,
+     "gain": -0.0061,
+     "monthsWon": 2
+    },
+    {
+     "change": "max_leaf_nodes=63",
+     "score": 0.7178,
+     "gain": -0.0061,
+     "monthsWon": 1
+    },
+    {
+     "change": "max_leaf_nodes=127",
+     "score": 0.7158,
+     "gain": -0.0081,
+     "monthsWon": 0
+    },
+    {
+     "change": "min_samples_leaf=40",
+     "score": 0.7227,
+     "gain": -0.0012,
+     "monthsWon": 2
+    },
+    {
+     "change": "min_samples_leaf=100",
+     "score": 0.716,
+     "gain": -0.0079,
+     "monthsWon": 1
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "score": 0.7051,
+     "gain": -0.0188,
+     "monthsWon": 0
+    },
+    {
+     "change": "l2=1.0",
+     "score": 0.7219,
+     "gain": -0.002,
+     "monthsWon": 2
+    },
+    {
+     "change": "l2=5.0",
+     "score": 0.7073,
+     "gain": -0.0166,
+     "monthsWon": 1
+    }
+   ],
+   "kept": "+ cmo_min"
+  },
+  {
+   "round": 4,
+   "tried": [
+    {
+     "change": "+ cmo_mean",
+     "score": 0.7228,
+     "gain": -0.0075,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ cmo_NE",
+     "score": 0.7248,
+     "gain": -0.0055,
+     "monthsWon": 3
+    },
+    {
+     "change": "+ cmo_SE",
+     "score": 0.7128,
+     "gain": -0.0175,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ cmo_S",
+     "score": 0.7183,
+     "gain": -0.012,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ cmo_N",
+     "score": 0.719,
+     "gain": -0.0113,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ prog_inflex_tot",
+     "score": 0.7283,
+     "gain": -0.002,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ prog_export_tot",
+     "score": 0.7254,
+     "gain": -0.0049,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ netx_last_NE",
+     "score": 0.7148,
+     "gain": -0.0155,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ netx_mean7_NE",
+     "score": 0.7231,
+     "gain": -0.0072,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ netx_last_N",
+     "score": 0.7289,
+     "gain": -0.0014,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ netx_mean7_N",
+     "score": 0.7219,
+     "gain": -0.0084,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ devren_d1_NE",
+     "score": 0.7234,
+     "gain": -0.0069,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_last_NE",
+     "score": 0.7211,
+     "gain": -0.0092,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_mean7_NE",
+     "score": 0.7229,
+     "gain": -0.0074,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ devren_last_SE",
+     "score": 0.7238,
+     "gain": -0.0065,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_mean7_SE",
+     "score": 0.7261,
+     "gain": -0.0042,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ devren_mean7_tot",
+     "score": 0.7227,
+     "gain": -0.0076,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ export_prog",
+     "score": 0.7303,
+     "gain": 0.0,
+     "monthsWon": 0
+    },
+    {
+     "change": "+ spill_d2",
+     "score": 0.7198,
+     "gain": -0.0105,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ dessem_NE",
+     "score": 0.7285,
+     "gain": -0.0018,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ dessem_SE",
+     "score": 0.7271,
+     "gain": -0.0032,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ pot_fc_NE",
+     "score": 0.7269,
+     "gain": -0.0034,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ pot_fc_SE",
+     "score": 0.7243,
+     "gain": -0.006,
+     "monthsWon": 2
+    },
+    {
+     "change": "+ prog_inflex_tot",
+     "score": 0.7283,
+     "gain": -0.002,
+     "monthsWon": 1
+    },
+    {
+     "change": "+ prog_export_tot",
+     "score": 0.7254,
+     "gain": -0.0049,
+     "monthsWon": 1
+    },
+    {
+     "change": "- dow",
+     "score": 0.7225,
+     "gain": -0.0078,
+     "monthsWon": 0
+    },
+    {
+     "change": "- month",
+     "score": 0.7287,
+     "gain": -0.0016,
+     "monthsWon": 0
+    },
+    {
+     "change": "- holiday",
+     "score": 0.7269,
+     "gain": -0.0034,
+     "monthsWon": 2
+    },
+    {
+     "change": "- wind_fc_total",
+     "score": 0.7153,
+     "gain": -0.015,
+     "monthsWon": 1
+    },
+    {
+     "change": "- solar_fc_total",
+     "score": 0.7218,
+     "gain": -0.0085,
+     "monthsWon": 3
+    },
+    {
+     "change": "- load_fc_total",
+     "score": 0.7266,
+     "gain": -0.0037,
+     "monthsWon": 3
+    },
+    {
+     "change": "- load_fc_NE",
+     "score": 0.7191,
+     "gain": -0.0112,
+     "monthsWon": 1
+    },
+    {
+     "change": "- net_fc",
+     "score": 0.7179,
+     "gain": -0.0124,
+     "monthsWon": 1
+    },
+    {
+     "change": "- ene_d2",
+     "score": 0.7208,
+     "gain": -0.0095,
+     "monthsWon": 1
+    },
+    {
+     "change": "- ene_mean7",
+     "score": 0.7207,
+     "gain": -0.0096,
+     "monthsWon": 1
+    },
+    {
+     "change": "- ene_d1",
+     "score": 0.7231,
+     "gain": -0.0072,
+     "monthsWon": 1
+    },
+    {
+     "change": "- ene_last",
+     "score": 0.728,
+     "gain": -0.0023,
+     "monthsWon": 1
+    },
+    {
+     "change": "- grid_d1",
+     "score": 0.7223,
+     "gain": -0.008,
+     "monthsWon": 3
+    },
+    {
+     "change": "- grid_last",
+     "score": 0.7227,
+     "gain": -0.0076,
+     "monthsWon": 0
+    },
+    {
+     "change": "- prog_ren",
+     "score": 0.7283,
+     "gain": -0.002,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_hydro_tot",
+     "score": 0.7265,
+     "gain": -0.0038,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_thermal_tot",
+     "score": 0.7169,
+     "gain": -0.0134,
+     "monthsWon": 2
+    },
+    {
+     "change": "- prog_total",
+     "score": 0.7239,
+     "gain": -0.0064,
+     "monthsWon": 0
+    },
+    {
+     "change": "- gap_ren",
+     "score": 0.722,
+     "gain": -0.0083,
+     "monthsWon": 0
+    },
+    {
+     "change": "- prog_minus_load",
+     "score": 0.7195,
+     "gain": -0.0108,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_ren_share",
+     "score": 0.7143,
+     "gain": -0.016,
+     "monthsWon": 1
+    },
+    {
+     "change": "- prog_wind_NE",
+     "score": 0.7196,
+     "gain": -0.0107,
+     "monthsWon": 0
+    },
+    {
+     "change": "- prog_solar_NE",
+     "score": 0.7197,
+     "gain": -0.0106,
+     "monthsWon": 0
+    },
+    {
+     "change": "- prog_hydro_SE",
+     "score": 0.7205,
+     "gain": -0.0098,
+     "monthsWon": 0
+    },
+    {
+     "change": "- prog_hydro_NE",
+     "score": 0.7214,
+     "gain": -0.0089,
+     "monthsWon": 3
+    },
+    {
+     "change": "- gap_NE",
+     "score": 0.718,
+     "gain": -0.0123,
+     "monthsWon": 1
+    },
+    {
+     "change": "- gap_SE",
+     "score": 0.7238,
+     "gain": -0.0065,
+     "monthsWon": 0
+    },
+    {
+     "change": "half_life=90",
+     "score": 0.722,
+     "gain": -0.0083,
+     "monthsWon": 2
+    },
+    {
+     "change": "half_life=180",
+     "score": 0.7232,
+     "gain": -0.0071,
+     "monthsWon": 2
+    },
+    {
+     "change": "learning_rate=0.03",
+     "score": 0.7194,
+     "gain": -0.0109,
+     "monthsWon": 2
+    },
+    {
+     "change": "learning_rate=0.08",
+     "score": 0.7118,
+     "gain": -0.0185,
+     "monthsWon": 0
+    },
+    {
+     "change": "learning_rate=0.12",
+     "score": 0.7192,
+     "gain": -0.0111,
+     "monthsWon": 0
+    },
+    {
+     "change": "max_iter=300",
+     "score": 0.7289,
+     "gain": -0.0014,
+     "monthsWon": 2
+    },
+    {
+     "change": "max_iter=800",
+     "score": 0.7302,
+     "gain": -0.0001,
+     "monthsWon": 1
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "score": 0.7168,
+     "gain": -0.0135,
+     "monthsWon": 2
+    },
+    {
+     "change": "max_leaf_nodes=63",
+     "score": 0.7271,
+     "gain": -0.0032,
+     "monthsWon": 2
+    },
+    {
+     "change": "max_leaf_nodes=127",
+     "score": 0.7236,
+     "gain": -0.0067,
+     "monthsWon": 1
+    },
+    {
+     "change": "min_samples_leaf=40",
+     "score": 0.7248,
+     "gain": -0.0055,
+     "monthsWon": 1
+    },
+    {
+     "change": "min_samples_leaf=100",
+     "score": 0.7205,
+     "gain": -0.0098,
+     "monthsWon": 1
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "score": 0.7118,
+     "gain": -0.0185,
+     "monthsWon": 0
+    },
+    {
+     "change": "l2=1.0",
+     "score": 0.7188,
+     "gain": -0.0115,
+     "monthsWon": 1
+    },
+    {
+     "change": "l2=5.0",
+     "score": 0.715,
+     "gain": -0.0153,
+     "monthsWon": 1
+    }
+   ],
+   "kept": null
+  }
+ ],
+ "recipesTried": 267,
+ "promoted": null,
+ "seconds": 5439,
+ "refused": "piorou na prova final (nov\u2013dez 2025)"
+}

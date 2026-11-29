@@ -1,0 +1,528 @@
+{
+ "summary": {
+  "engine": "load",
+  "architect": "heuristic",
+  "sabotage": true,
+  "targets": {
+   "dayAhead": 0.978,
+   "nextHour": 0.99
+  },
+  "start": {
+   "features": [
+    "hour",
+    "dow",
+    "month",
+    "doy_sin"
+   ],
+   "learning_rate": 0.05,
+   "max_iter": 40,
+   "max_leaf_nodes": 31
+  },
+  "final": {
+   "features": [
+    "hour",
+    "dow",
+    "doy_sin"
+   ],
+   "learning_rate": 0.05,
+   "max_iter": 40,
+   "max_leaf_nodes": 31,
+   "blend_ons": true,
+   "nh_gain": 1.0
+  },
+  "versions": 4,
+  "weeks": 10,
+  "outcome": {
+   "dayAhead": 0.8037,
+   "nextHour": 0.9712
+  },
+  "static": {
+   "dayAhead": 0.3861,
+   "nextHour": 0.9251
+  },
+  "apiSpentTotalUsd": 1.6383,
+  "seconds": 87
+ },
+ "weeks": [
+  {
+   "week": "2026-01-05",
+   "version": 2,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "l2=5.0",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain4w": 0.0001,
+     "gainLastWeek": -0.0012,
+     "gainNextHour": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- month",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain4w": 0.027,
+     "gainLastWeek": 0.0188,
+     "gainNextHour": 0.0037,
+     "accepted": true,
+     "verdict": "aprovado"
+    },
+    {
+     "change": "max_leaf_nodes=63",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain4w": -0.0011,
+     "gainLastWeek": 0.0013,
+     "gainNextHour": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": "- month",
+   "outcome": {
+    "dayAhead": 0.4171,
+    "nextHour": 0.9287
+   },
+   "static": {
+    "dayAhead": 0.4019,
+    "nextHour": 0.9268
+   },
+   "seconds": 7.8
+  },
+  {
+   "week": "2026-01-12",
+   "version": 2,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=300",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "learning_rate=0.12",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain4w": 0.0046,
+     "gainLastWeek": 0.002,
+     "gainNextHour": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "outcome": {
+    "dayAhead": 0.43,
+    "nextHour": 0.93
+   },
+   "static": {
+    "dayAhead": 0.408,
+    "nextHour": 0.9269
+   },
+   "seconds": 6.2
+  },
+  {
+   "week": "2026-01-19",
+   "version": 2,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "train_days=180",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain4w": 0.0122,
+     "gainLastWeek": 0.0151,
+     "gainNextHour": -0.0003,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=127",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain4w": -0.0014,
+     "gainLastWeek": -0.0016,
+     "gainNextHour": -0.0003,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=100",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain4w": -0.0,
+     "gainLastWeek": 0.0005,
+     "gainNextHour": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "outcome": {
+    "dayAhead": 0.4086,
+    "nextHour": 0.9281
+   },
+   "static": {
+    "dayAhead": 0.3803,
+    "nextHour": 0.9248
+   },
+   "seconds": 7.2
+  },
+  {
+   "week": "2026-01-26",
+   "version": 3,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "l2=1.0",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0013,
+     "gainNextHour": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "learning_rate=0.08",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain4w": -0.0002,
+     "gainLastWeek": -0.0007,
+     "gainNextHour": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "blend_ons=True",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain4w": 0.5315,
+     "gainLastWeek": 0.4721,
+     "gainNextHour": 0.0552,
+     "accepted": true,
+     "verdict": "aprovado"
+    }
+   ],
+   "promoted": "blend_ons=True",
+   "outcome": {
+    "dayAhead": 0.9678,
+    "nextHour": 0.9894
+   },
+   "static": {
+    "dayAhead": 0.411,
+    "nextHour": 0.9278
+   },
+   "seconds": 7.4
+  },
+  {
+   "week": "2026-02-02",
+   "version": 3,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "nh_gain=0.6",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain4w": -0.011,
+     "gainLastWeek": 0.0,
+     "gainNextHour": -0.011,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "learning_rate=0.03",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain4w": 0.0001,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ ons_load_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain4w": -0.0004,
+     "gainLastWeek": 0.0003,
+     "gainNextHour": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "outcome": {
+    "dayAhead": 0.9712,
+    "nextHour": 0.9896
+   },
+   "static": {
+    "dayAhead": 0.4042,
+    "nextHour": 0.9276
+   },
+   "seconds": 10.6
+  },
+  {
+   "week": "2026-02-09",
+   "version": 4,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "max_iter=500",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "blend_ons=None",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": -0.5236,
+     "gainLastWeek": -0.543,
+     "gainNextHour": -0.0545,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=1.0",
+     "horizon": "nextHour",
+     "weeksWon": 3,
+     "gain4w": 0.0016,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0016,
+     "accepted": true,
+     "verdict": "aprovado"
+    }
+   ],
+   "promoted": "nh_gain=1.0",
+   "outcome": {
+    "dayAhead": 0.9647,
+    "nextHour": 0.9885
+   },
+   "static": {
+    "dayAhead": 0.3763,
+    "nextHour": 0.9237
+   },
+   "seconds": 7.0
+  },
+  {
+   "week": "2026-02-16",
+   "version": 4,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": -0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ load_last",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain4w": 0.0194,
+     "gainLastWeek": -0.0009,
+     "gainNextHour": 0.0014,
+     "accepted": false,
+     "verdict": "piorou a \u00faltima semana"
+    },
+    {
+     "change": "nh_gain=0.7",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain4w": -0.0078,
+     "gainLastWeek": 0.0,
+     "gainNextHour": -0.0078,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "outcome": {
+    "dayAhead": 0.9739,
+    "nextHour": 0.9901
+   },
+   "static": {
+    "dayAhead": 0.3515,
+    "nextHour": 0.9212
+   },
+   "seconds": 9.7
+  },
+  {
+   "week": "2026-02-23",
+   "version": 4,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=20",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ load_d1",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "outcome": {
+    "dayAhead": 0.9686,
+    "nextHour": 0.9889
+   },
+   "static": {
+    "dayAhead": 0.3697,
+    "nextHour": 0.9238
+   },
+   "seconds": 11.1
+  },
+  {
+   "week": "2026-03-02",
+   "version": 4,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "- dow",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- doy_sin",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "outcome": {
+    "dayAhead": 0.9687,
+    "nextHour": 0.9893
+   },
+   "static": {
+    "dayAhead": 0.3719,
+    "nextHour": 0.9236
+   },
+   "seconds": 10.6
+  },
+  {
+   "week": "2026-03-09",
+   "version": 4,
+   "architect": "heur\u00edstico",
+   "rationale": "pr\u00f3ximos ajustes do cat\u00e1logo ainda n\u00e3o testados",
+   "tested": [
+    {
+     "change": "loss=absolute_error",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain4w": 0.0,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ load_d7",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain4w": -0.0015,
+     "gainLastWeek": -0.0015,
+     "gainNextHour": 0.0003,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.9",
+     "horizon": "nextHour",
+     "weeksWon": 4,
+     "gain4w": 0.0001,
+     "gainLastWeek": 0.0,
+     "gainNextHour": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "outcome": {
+    "dayAhead": 0.9665,
+    "nextHour": 0.9898
+   },
+   "static": {
+    "dayAhead": 0.3866,
+    "nextHour": 0.9252
+   },
+   "seconds": 8.4
+  }
+ ]
+}

@@ -1,0 +1,2223 @@
+{
+ "summary": {
+  "engine": "generation",
+  "architect": "claude",
+  "sabotage": false,
+  "targets": {
+   "dayAhead": 0.77,
+   "nextHour": 0.88
+  },
+  "start": {
+   "features": [
+    "hour",
+    "month",
+    "wind_ms",
+    "wind_u",
+    "wind_v",
+    "wind_cube",
+    "radiation",
+    "temperature",
+    "cloud",
+    "is_wind",
+    "cf_d2",
+    "cf_mean7",
+    "region_code",
+    "id_code",
+    "ons_cf",
+    "cf_last",
+    "cf_d1"
+   ],
+   "learning_rate": 0.1,
+   "max_iter": 250,
+   "max_leaf_nodes": 63,
+   "loss": "absolute_error"
+  },
+  "final": {
+   "features": [
+    "hour",
+    "month",
+    "wind_ms",
+    "wind_u",
+    "wind_v",
+    "wind_cube",
+    "radiation",
+    "temperature",
+    "cloud",
+    "is_wind",
+    "cf_d2",
+    "cf_mean7",
+    "region_code",
+    "id_code",
+    "ons_cf",
+    "cf_last",
+    "cf_d1"
+   ],
+   "learning_rate": 0.1,
+   "max_iter": 250,
+   "max_leaf_nodes": 63,
+   "loss": "absolute_error"
+  },
+  "versions": 1,
+  "rollbacks": 0,
+  "weeks": 43,
+  "outcome": {
+   "dayAhead": 0.7408,
+   "nextHour": 0.8456
+  },
+  "static": {
+   "dayAhead": 0.7408,
+   "nextHour": 0.8456
+  },
+  "apiSpentTotalUsd": 2.5732,
+  "seconds": 5539
+ },
+ "weeks": [
+  {
+   "week": "2026-01-05",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro se concentra no vento (73%) e na regi\u00e3o NE (80%), ent\u00e3o adicionar previs\u00e3o regional de vento e dire\u00e7\u00e3o do vento ataca a principal fonte de erro; max_iter=400 \u00e9 um ajuste robusto de modelo para ganhar acur\u00e1cia sem depender das \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "+ region_wind_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0013,
+     "t": 1.55,
+     "gainRecent": 0.0,
+     "gainOtherHorizon": 0.0011,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ wind_dir",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.001,
+     "t": 3.46,
+     "gainRecent": 0.0015,
+     "gainOtherHorizon": 0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0006,
+     "t": -2.32,
+     "gainRecent": -0.0007,
+     "gainOtherHorizon": -0.0006,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7472,
+    "nextHour": 0.8497
+   },
+   "static": {
+    "dayAhead": 0.7472,
+    "nextHour": 0.8497
+   },
+   "seconds": 188.5
+  },
+  {
+   "week": "2026-01-12",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado na regi\u00e3o NE (80% do erro) e na fonte e\u00f3lica (74%), ent\u00e3o a feature de radia\u00e7\u00e3o por regi\u00e3o pode ajudar a separar o sinal solar regional. bias_fix \u00e9 uma corre\u00e7\u00e3o robusta e re-ajustada semanalmente, e a remo\u00e7\u00e3o de cf_d2 testa uma feature de curto prazo que pode estar sobreajustando.",
+   "tested": [
+    {
+     "change": "+ region_radiation_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0001,
+     "t": 0.06,
+     "gainRecent": -0.0,
+     "gainOtherHorizon": -0.0003,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "bias_fix=True",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0003,
+     "t": -1.54,
+     "gainRecent": -0.0003,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- cf_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0002,
+     "t": -0.99,
+     "gainRecent": -0.0004,
+     "gainOtherHorizon": -0.0006,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7891,
+    "nextHour": 0.8672
+   },
+   "static": {
+    "dayAhead": 0.7891,
+    "nextHour": 0.8672
+   },
+   "seconds": 201.1
+  },
+  {
+   "week": "2026-01-19",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O maior gap est\u00e1 na dire\u00e7\u00e3o do pr\u00f3ximo hor\u00e1rio (nextHour) e no dayAhead, com o erro concentrado em vento no NE; ajustar nh_gain testa um ganho adaptativo que se ajusta semanalmente, e + weekend captura padr\u00f5es de demanda sem perseguir s\u00f3 as \u00faltimas semanas. max_leaf_nodes=15 reduz a complexidade do modelo, algo robusto que ainda n\u00e3o foi testado na mem\u00f3ria.",
+   "tested": [
+    {
+     "change": "nh_gain=0.8",
+     "horizon": "nextHour",
+     "weeksWon": 8,
+     "gain": 0.0001,
+     "t": 4.9,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ weekend",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0003,
+     "t": -1.23,
+     "gainRecent": 0.0002,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0021,
+     "t": -4.26,
+     "gainRecent": -0.0015,
+     "gainOtherHorizon": 0.0007,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6987,
+    "nextHour": 0.8215
+   },
+   "static": {
+    "dayAhead": 0.6987,
+    "nextHour": 0.8215
+   },
+   "seconds": 127.4
+  },
+  {
+   "week": "2026-01-26",
+   "version": 1,
+   "architect": "Claude Opus 5.5",
+   "rationale": "O erro est\u00e1 concentrado no e\u00f3lico do NE e o dayAhead caiu na \u00faltima semana; combinar com a previs\u00e3o ONS e treinar com um ano inteiro de dados devem generalizar melhor entre esta\u00e7\u00f5es do que ajustes finos. Regularizar as folhas (min_samples_leaf=200) \u00e9 uma configura\u00e7\u00e3o robusta, enquanto capacidade extra (max_iter) e nh_gain j\u00e1 mostraram ganhos nulos ou negativos.",
+   "tested": [
+    {
+     "change": "blend_ons=True",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": 0.0,
+     "t": 0.0,
+     "gainRecent": 0.0,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": 0.0,
+     "t": 0.0,
+     "gainRecent": 0.0,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0003,
+     "t": -1.52,
+     "gainRecent": -0.0007,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6969,
+    "nextHour": 0.82
+   },
+   "static": {
+    "dayAhead": 0.6969,
+    "nextHour": 0.82
+   },
+   "seconds": 179.2
+  },
+  {
+   "week": "2026-02-02",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado no vento (75%) e na regi\u00e3o NE (82%), e a acur\u00e1cia de day-ahead segue abaixo da meta de 0,77; ajustar o ganho do next-hour (nh_gain) \u00e9 de baixo risco e ainda n\u00e3o foi testado acima de 0,8, enquanto + dow adiciona um padr\u00e3o semanal que tende a generalizar e l2=3.0 adiciona regulariza\u00e7\u00e3o robusta sem perseguir as \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "nh_gain=0.9",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.001,
+     "t": -3.77,
+     "gainRecent": -0.0004,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ dow",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0005,
+     "t": -1.42,
+     "gainRecent": -0.0004,
+     "gainOtherHorizon": -0.0003,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0002,
+     "t": -1.28,
+     "gainRecent": -0.0004,
+     "gainOtherHorizon": -0.0004,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.552,
+    "nextHour": 0.7139
+   },
+   "static": {
+    "dayAhead": 0.552,
+    "nextHour": 0.7139
+   },
+   "seconds": 159.6
+  },
+  {
+   "week": "2026-02-09",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo est\u00e1 abaixo da meta em day-ahead (0,6996 nas \u00faltimas quatro semanas contra 0,77) e em next-hour, com o erro concentrado no NE e na e\u00f3lica; testar mais itera\u00e7\u00f5es, janela de treino mais curta (adaptativa) e ganho next-hour menor busca ganhos que generalizam, j\u00e1 que nh_gain=0.8 e 0.9 foram rejeitados e o max_iter=400 n\u00e3o melhorou.",
+   "tested": [
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0001,
+     "t": 0.49,
+     "gainRecent": -0.0002,
+     "gainOtherHorizon": -0.001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=180",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": -0.0045,
+     "t": -3.84,
+     "gainRecent": -0.0072,
+     "gainOtherHorizon": -0.0023,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.6",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0102,
+     "t": -10.79,
+     "gainRecent": -0.012,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6597,
+    "nextHour": 0.8023
+   },
+   "static": {
+    "dayAhead": 0.6597,
+    "nextHour": 0.8023
+   },
+   "seconds": 212.4
+  },
+  {
+   "week": "2026-02-16",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado no vento (74%) e na regi\u00e3o NE (82%), e o champion ainda est\u00e1 longe da meta de dayAhead; as vari\u00e1veis de componente do vento (wind_u/wind_v) s\u00e3o as mudan\u00e7as mais plaus\u00edveis para melhorar a previs\u00e3o e\u00f3lica de forma generaliz\u00e1vel. Evitei nh_gain, que j\u00e1 apresentou perdas consistentes na mem\u00f3ria.",
+   "tested": [
+    {
+     "change": "- wind_u",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0005,
+     "t": -2.1,
+     "gainRecent": -0.0003,
+     "gainOtherHorizon": -0.0004,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- wind_v",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": -0.0012,
+     "t": -3.43,
+     "gainRecent": -0.0013,
+     "gainOtherHorizon": -0.0004,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6594,
+    "nextHour": 0.7817
+   },
+   "static": {
+    "dayAhead": 0.6594,
+    "nextHour": 0.7817
+   },
+   "seconds": 155.7
+  },
+  {
+   "week": "2026-02-23",
+   "version": 1,
+   "architect": "Claude Opus 5.5",
+   "rationale": "Como o nh_gain j\u00e1 foi explorado (0,6 e 0,9 pioraram, 0,8 ficou neutro), priorizo simplificar as vari\u00e1veis: remover month pode reduzir o sobreajuste sazonal na queda de fevereiro, e remover temperature ou cloud tende a deixar o modelo mais robusto. O ganho esperado no e\u00f3lico do NE, que concentra o erro, \u00e9 limitado.",
+   "tested": [
+    {
+     "change": "- month",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0013,
+     "t": 1.89,
+     "gainRecent": 0.0006,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- temperature",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0005,
+     "t": 1.38,
+     "gainRecent": 0.0002,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- cloud",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0016,
+     "t": -2.52,
+     "gainRecent": -0.0016,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.5436,
+    "nextHour": 0.7016
+   },
+   "static": {
+    "dayAhead": 0.5436,
+    "nextHour": 0.7016
+   },
+   "seconds": 191.7
+  },
+  {
+   "week": "2026-03-02",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado na e\u00f3lica (70%) e no subsistema NE (80%), ent\u00e3o testo primeiro a previs\u00e3o e\u00f3lica regional e a dire\u00e7\u00e3o do vento, que atacam a fonte e a regi\u00e3o dominantes. nh_gain=0.7 fica como terceira op\u00e7\u00e3o por ser um ajuste de pr\u00f3ximo hor\u00e1rio mais suave, ainda n\u00e3o testado nesse valor.",
+   "tested": [
+    {
+     "change": "+ region_wind_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0017,
+     "t": 2.58,
+     "gainRecent": 0.0004,
+     "gainOtherHorizon": 0.0011,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ wind_dir",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0001,
+     "t": -0.82,
+     "gainRecent": -0.0006,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.7",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0037,
+     "t": -11.04,
+     "gainRecent": -0.0038,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.64,
+    "nextHour": 0.7879
+   },
+   "static": {
+    "dayAhead": 0.64,
+    "nextHour": 0.7879
+   },
+   "seconds": 149.9
+  },
+  {
+   "week": "2026-03-09",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado no NE (80% do erro) e na fonte e\u00f3lica (72%), mas as mudan\u00e7as de hiperpar\u00e2metros e de features testadas no passado quase sempre ficaram abaixo do ru\u00eddo. Proponho testar regi\u00e3o/radia\u00e7\u00e3o, que ataca a solar no NE, e max_iter=400, que \u00e9 um ajuste robusto de modelo, sem repetir ajustes de nh_gain j\u00e1 rejeitados.",
+   "tested": [
+    {
+     "change": "+ region_radiation_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0009,
+     "t": 3.62,
+     "gainRecent": 0.0011,
+     "gainOtherHorizon": 0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 8,
+     "gain": 0.0002,
+     "t": 5.33,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6624,
+    "nextHour": 0.7889
+   },
+   "static": {
+    "dayAhead": 0.6624,
+    "nextHour": 0.7889
+   },
+   "seconds": 162.3
+  },
+  {
+   "week": "2026-03-16",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo est\u00e1 bem abaixo das metas (dayAhead 0,6483 vs 0,77 e nextHour 0,7864 vs 0,88) e o erro concentra-se em vento e no subsistema NE; nh_gain=1.0 n\u00e3o foi testado ainda e pode ajustar o next-hour sem sobreajustar, enquanto +weekend e bias_fix=True s\u00e3o ajustes gerais e robustos, com pouca chance de s\u00f3 perseguir as \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "nh_gain=1.0",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0077,
+     "t": -9.08,
+     "gainRecent": -0.0089,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ weekend",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0004,
+     "t": -2.25,
+     "gainRecent": -0.0006,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "bias_fix=True",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0012,
+     "t": 0.8,
+     "gainRecent": 0.0002,
+     "gainOtherHorizon": -0.001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6332,
+    "nextHour": 0.7659
+   },
+   "static": {
+    "dayAhead": 0.6332,
+    "nextHour": 0.7659
+   },
+   "seconds": 158.9
+  },
+  {
+   "week": "2026-03-23",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Os ajustes de treino e regulariza\u00e7\u00e3o do modelo s\u00e3o robustos e se re-ajustam semanalmente, favorecendo generaliza\u00e7\u00e3o; a maior parte do erro est\u00e1 no NE e na e\u00f3lica, mas o hist\u00f3rico mostra que mudan\u00e7as de features e nh_gain j\u00e1 foram testadas sem ganho suficiente, ent\u00e3o priorizamos configura\u00e7\u00f5es est\u00e1veis de janela de treino e folhas m\u00ednimas.",
+   "tested": [
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0022,
+     "t": -2.02,
+     "gainRecent": -0.005,
+     "gainOtherHorizon": -0.0009,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0,
+     "t": -0.43,
+     "gainRecent": -0.0008,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.687,
+    "nextHour": 0.8145
+   },
+   "static": {
+    "dayAhead": 0.687,
+    "nextHour": 0.8145
+   },
+   "seconds": 141.2
+  },
+  {
+   "week": "2026-03-30",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo ainda est\u00e1 abaixo das metas, sobretudo em dayAhead, e o erro se concentra em NE e em e\u00f3lica; a mem\u00f3ria mostra que a maioria das mudan\u00e7as n\u00e3o passou no juiz. Sugiro testar '+ dow' como sinal de sazonalidade semanal, 'max_leaf_nodes=15' como ajuste de robustez e 'blend_ons=True' para estabilizar a combina\u00e7\u00e3o, priorizando mudan\u00e7as que generalizam.",
+   "tested": [
+    {
+     "change": "+ dow",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0007,
+     "t": -1.58,
+     "gainRecent": -0.001,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": -0.005,
+     "t": -5.97,
+     "gainRecent": -0.0047,
+     "gainOtherHorizon": -0.0008,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "blend_ons=True",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": 0.0,
+     "t": 0.0,
+     "gainRecent": 0.0,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6581,
+    "nextHour": 0.8003
+   },
+   "static": {
+    "dayAhead": 0.6581,
+    "nextHour": 0.8003
+   },
+   "seconds": 166.6
+  },
+  {
+   "week": "2026-04-06",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campe\u00e3o est\u00e1 0,11 abaixo da meta em dayAhead e as maiores fatias de erro est\u00e3o em vento (72%) e no Nordeste (80%); cf_d2 \u00e9 uma feature de fator de capacidade que tende a generalizar entre semanas, enquanto l2=3.0 e max_iter=800 s\u00e3o ajustes de regulariza\u00e7\u00e3o e converg\u00eancia robustos. Evitamos train_days e nh_gain, que j\u00e1 mostraram perdas consistentes na mem\u00f3ria.",
+   "tested": [
+    {
+     "change": "- cf_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0001,
+     "t": 0.35,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0002,
+     "t": 0.6,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0006,
+     "t": 1.5,
+     "gainRecent": 0.0004,
+     "gainOtherHorizon": -0.0008,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6855,
+    "nextHour": 0.8114
+   },
+   "static": {
+    "dayAhead": 0.6855,
+    "nextHour": 0.8114
+   },
+   "seconds": 244.2
+  },
+  {
+   "week": "2026-04-13",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado em vento (73%) e no NE (81%), ent\u00e3o vari\u00e1veis de vento s\u00e3o o foco; train_days=180 \u00e9 um ajuste adaptativo que pode generalizar, embora o hist\u00f3rico recente seja negativo.",
+   "tested": [
+    {
+     "change": "- wind_u",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0005,
+     "t": -1.11,
+     "gainRecent": -0.0008,
+     "gainOtherHorizon": -0.0003,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- wind_v",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.001,
+     "t": -3.25,
+     "gainRecent": -0.0008,
+     "gainOtherHorizon": -0.0004,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=180",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0017,
+     "t": -0.77,
+     "gainRecent": -0.0037,
+     "gainOtherHorizon": -0.0051,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7217,
+    "nextHour": 0.8319
+   },
+   "static": {
+    "dayAhead": 0.7217,
+    "nextHour": 0.8319
+   },
+   "seconds": 164.8
+  },
+  {
+   "week": "2026-04-20",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo est\u00e1 abaixo das metas em dayAhead (0,68 nas \u00faltimas quatro semanas contra 0,77) e nextHour, com 83% do erro concentrado no NE e 75% na fonte e\u00f3lica. Testar a remo\u00e7\u00e3o de 'month' e um ajuste intermedi\u00e1rio de nh_gain (0,8) s\u00e3o as mudan\u00e7as menos arriscadas, j\u00e1 que 'month' tem sinal positivo na mem\u00f3ria e nh_gain=0,6 e 0,9 j\u00e1 foram rejeitados com perda clara.",
+   "tested": [
+    {
+     "change": "- month",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0028,
+     "t": 3.74,
+     "gainRecent": 0.0019,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.8",
+     "horizon": "nextHour",
+     "weeksWon": 8,
+     "gain": 0.0003,
+     "t": 5.59,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.711,
+    "nextHour": 0.8264
+   },
+   "static": {
+    "dayAhead": 0.711,
+    "nextHour": 0.8264
+   },
+   "seconds": 115.1
+  },
+  {
+   "week": "2026-04-27",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "A maior fatia de erro est\u00e1 no vento do NE (84%) e a fonte e\u00f3lica responde por 76% do erro, ent\u00e3o features de previs\u00e3o regional de vento e dire\u00e7\u00e3o do vento atacam o principal gargalo. O nh_gain=0.9 testa ganho de horizonte pr\u00f3ximo, j\u00e1 que nh_gain=0.6 e 0.7 pioraram em semanas anteriores.",
+   "tested": [
+    {
+     "change": "+ region_wind_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0001,
+     "t": 0.04,
+     "gainRecent": -0.0011,
+     "gainOtherHorizon": 0.0009,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ wind_dir",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0005,
+     "t": 2.01,
+     "gainRecent": 0.0004,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.9",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0009,
+     "t": -3.94,
+     "gainRecent": -0.0006,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7365,
+    "nextHour": 0.8441
+   },
+   "static": {
+    "dayAhead": 0.7365,
+    "nextHour": 0.8441
+   },
+   "seconds": 155.7
+  },
+  {
+   "week": "2026-05-04",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado em NE (84,5%) e na fonte e\u00f3lica (77%), mas o hist\u00f3rico mostra que mudan\u00e7as de features e\u00f3licas j\u00e1 foram rejeitadas, ent\u00e3o priorizo a adi\u00e7\u00e3o de region_radiation_fc, que ataca o componente solar regional com ganho positivo recente, e testo a remo\u00e7\u00e3o de temperature e max_iter=400 como ajustes robustos de baixo risco para aproximar as metas.",
+   "tested": [
+    {
+     "change": "+ region_radiation_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0,
+     "t": -0.07,
+     "gainRecent": -0.0001,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- temperature",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0001,
+     "t": -0.94,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 8,
+     "gain": 0.0003,
+     "t": 3.8,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.0003,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7669,
+    "nextHour": 0.8628
+   },
+   "static": {
+    "dayAhead": 0.7669,
+    "nextHour": 0.8628
+   },
+   "seconds": 211.6
+  },
+  {
+   "week": "2026-05-11",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O NE concentra 85% do erro e o nextHour est\u00e1 abaixo da meta; nh_gain=0.6 ainda n\u00e3o foi testado (0.7 e 1.0 perderam), e bias_fix=True \u00e9 um ajuste robusto e recalibrado semanalmente que pode gerar ganho sem depender das \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "nh_gain=0.6",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0117,
+     "t": -22.86,
+     "gainRecent": -0.011,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "bias_fix=True",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0013,
+     "t": -1.48,
+     "gainRecent": -0.0024,
+     "gainOtherHorizon": -0.0014,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7272,
+    "nextHour": 0.8433
+   },
+   "static": {
+    "dayAhead": 0.7272,
+    "nextHour": 0.8433
+   },
+   "seconds": 117.4
+  },
+  {
+   "week": "2026-05-18",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O champion est\u00e1 0,036 abaixo da meta em ambos os horizontes, com o erro concentrado em NE e na fonte e\u00f3lica; as mudan\u00e7as de nh_gain foram todas negativas, e min_samples_leaf=200 e train_days=365 s\u00e3o ajustes robustos de regulariza\u00e7\u00e3o/janela de treino que tendem a generalizar, sem perseguir as \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": 0.0001,
+     "t": 0.46,
+     "gainRecent": 0.0004,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0012,
+     "t": -1.46,
+     "gainRecent": -0.0022,
+     "gainOtherHorizon": -0.0008,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7607,
+    "nextHour": 0.861
+   },
+   "static": {
+    "dayAhead": 0.7607,
+    "nextHour": 0.861
+   },
+   "seconds": 138.6
+  },
+  {
+   "week": "2026-05-25",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Os erros concentram-se no vento (79%) e no Nordeste (85%), e o modelo ainda est\u00e1 abaixo das metas em ambos os horizontes; como as tentativas anteriores de ajuste de nh_gain e max_leaf_nodes foram negativas, priorizo a vari\u00e1vel de calend\u00e1rio '+ weekend' (que captura padr\u00f5es de demanda semanais e tende a generalizar) e reavalio 'nh_gain=0.7' e 'max_leaf_nodes=15' apenas como testes de baixo risco.",
+   "tested": [
+    {
+     "change": "+ weekend",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0003,
+     "t": 2.53,
+     "gainRecent": 0.0002,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.7",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0038,
+     "t": -17.92,
+     "gainRecent": -0.0038,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0001,
+     "t": 0.18,
+     "gainRecent": 0.0002,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.762,
+    "nextHour": 0.8551
+   },
+   "static": {
+    "dayAhead": 0.762,
+    "nextHour": 0.8551
+   },
+   "seconds": 134.1
+  },
+  {
+   "week": "2026-06-01",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O alvo de dayAhead ainda est\u00e1 0,018 abaixo e o erro concentra-se em vento (79%) e no Nordeste (85%), ent\u00e3o testo primeiro a remo\u00e7\u00e3o de cf_d2, que ainda n\u00e3o foi testada isoladamente com ganho consistente; max_iter=800 segue a tend\u00eancia positiva de ganho e t nas semanas anteriores, e + dow fica como op\u00e7\u00e3o de baixa prioridade por j\u00e1 ter sido rejeitado uma vez.",
+   "tested": [
+    {
+     "change": "- cf_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0004,
+     "t": 1.16,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0002,
+     "t": 1.09,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.0006,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ dow",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0003,
+     "t": 2.46,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7789,
+    "nextHour": 0.8745
+   },
+   "static": {
+    "dayAhead": 0.7789,
+    "nextHour": 0.8745
+   },
+   "seconds": 235.5
+  },
+  {
+   "week": "2026-06-08",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado no vento (80%) e na regi\u00e3o NE (86%), e o modelo ainda est\u00e1 abaixo das metas em ambos os horizontes; por isso testo variantes de componentes e\u00f3licos (wind_u, wind_v) e regulariza\u00e7\u00e3o l2, que s\u00e3o ajustes robustos e n\u00e3o apenas ajustes para as \u00faltimas semanas. Evito train_days=180 e nh_gain, que j\u00e1 falharam ou degradaram o horizonte next-hour no hist\u00f3rico.",
+   "tested": [
+    {
+     "change": "- wind_u",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": -0.0,
+     "t": 0.07,
+     "gainRecent": -0.0001,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- wind_v",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": 0.0,
+     "t": 0.3,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0001,
+     "t": 0.73,
+     "gainRecent": -0.0001,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7275,
+    "nextHour": 0.8418
+   },
+   "static": {
+    "dayAhead": 0.7275,
+    "nextHour": 0.8418
+   },
+   "seconds": 190.8
+  },
+  {
+   "week": "2026-06-15",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo est\u00e1 abaixo das metas (dayAhead 0.7548 contra 0.77 nas \u00faltimas quatro semanas, nextHour 0.8583 contra 0.88) e o erro se concentra em e\u00f3lica e no Nordeste, ent\u00e3o priorizo ajustes de sazonalidade e de horizonte. A remo\u00e7\u00e3o de month teve ganho positivo mas n\u00e3o passou no crit\u00e9rio, e nh_gain abaixo de 1.0 sempre piorou; por isso testo nh_gain=1.0 e, como ajuste robusto, train_days=180, embora o hist\u00f3rico desta \u00faltima tenha sido negativo.",
+   "tested": [
+    {
+     "change": "- month",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0,
+     "t": 0.05,
+     "gainRecent": -0.0,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=1.0",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0043,
+     "t": -12.53,
+     "gainRecent": -0.0043,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=180",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": -0.0035,
+     "t": -2.99,
+     "gainRecent": -0.0028,
+     "gainOtherHorizon": -0.0031,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7314,
+    "nextHour": 0.8602
+   },
+   "static": {
+    "dayAhead": 0.7314,
+    "nextHour": 0.8602
+   },
+   "seconds": 139.7
+  },
+  {
+   "week": "2026-06-22",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro concentra-se no vento (80,7%) e no Nordeste (85,9%), com acur\u00e1cia de vento de 0,7243; as duas propostas adicionam informa\u00e7\u00e3o de dire\u00e7\u00e3o e previs\u00e3o regional de vento, que atacam diretamente essa fonte, e n\u00e3o repetem mudan\u00e7as j\u00e1 rejeitadas na mem\u00f3ria.",
+   "tested": [
+    {
+     "change": "+ region_wind_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0009,
+     "t": 1.2,
+     "gainRecent": 0.0021,
+     "gainOtherHorizon": 0.0007,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ wind_dir",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0005,
+     "t": 2.52,
+     "gainRecent": 0.0005,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7679,
+    "nextHour": 0.8679
+   },
+   "static": {
+    "dayAhead": 0.7679,
+    "nextHour": 0.8679
+   },
+   "seconds": 159.2
+  },
+  {
+   "week": "2026-06-29",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro concentra-se na regi\u00e3o NE (86% do erro) e na fonte e\u00f3lica (82%), e o modelo ainda est\u00e1 abaixo das metas em ambos os horizontes; o ajuste de nh_gain foi o \u00fanico com ganho consistente e estatisticamente marginal em semanas anteriores, enquanto max_iter=400 apresentou t positivo sem reprova\u00e7\u00e3o clara. J\u00e1 + region_radiation_fc \u00e9 uma mudan\u00e7a de features que pode ajudar a capturar a varia\u00e7\u00e3o solar regional, mas seu hist\u00f3rico \u00e9 neutro e deve ser testado com cautela.",
+   "tested": [
+    {
+     "change": "nh_gain=0.8",
+     "horizon": "nextHour",
+     "weeksWon": 8,
+     "gain": 0.0004,
+     "t": 6.17,
+     "gainRecent": 0.0005,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": 0.0,
+     "t": 0.11,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ region_radiation_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0005,
+     "t": -2.21,
+     "gainRecent": -0.0004,
+     "gainOtherHorizon": -0.0003,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7871,
+    "nextHour": 0.8813
+   },
+   "static": {
+    "dayAhead": 0.7871,
+    "nextHour": 0.8813
+   },
+   "seconds": 177.5
+  },
+  {
+   "week": "2026-07-06",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado no Nordeste (86%) e na e\u00f3lica (82%), e o dayAhead segue 0,0163 abaixo da meta; as mudan\u00e7as de ganho de nextHour falharam repetidamente na mem\u00f3ria, ent\u00e3o priorizo ajustes de features ligados \u00e0 fonte e um blend com o ONS que tende a generalizar.",
+   "tested": [
+    {
+     "change": "- temperature",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0003,
+     "t": 1.4,
+     "gainRecent": 0.0004,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- cloud",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0011,
+     "t": -2.52,
+     "gainRecent": -0.001,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "blend_ons=True",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0006,
+     "t": -1.34,
+     "gainRecent": -0.0004,
+     "gainOtherHorizon": 0.0014,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7796,
+    "nextHour": 0.87
+   },
+   "static": {
+    "dayAhead": 0.7796,
+    "nextHour": 0.87
+   },
+   "seconds": 177.2
+  },
+  {
+   "week": "2026-07-13",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O champion est\u00e1 0,0048 abaixo da meta de dayAhead e 0,01 abaixo de nextHour, com erro concentrado na regi\u00e3o NE e na fonte e\u00f3lica; train_days=365 e min_samples_leaf=200 s\u00e3o ajustes robustos e de re-ajuste cont\u00ednuo que tendem a generalizar, enquanto mudan\u00e7as de nh_gain j\u00e1 falharam repetidamente no hist\u00f3rico.",
+   "tested": [
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0016,
+     "t": 2.83,
+     "gainRecent": 0.0015,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0007,
+     "t": 3.03,
+     "gainRecent": 0.0008,
+     "gainOtherHorizon": 0.0003,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.796,
+    "nextHour": 0.8885
+   },
+   "static": {
+    "dayAhead": 0.796,
+    "nextHour": 0.8885
+   },
+   "seconds": 47.5
+  },
+  {
+   "week": "2026-07-20",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Dayahead est\u00e1 0,0097 abaixo da meta e o erro concentra-se em e\u00f3lica no NE; mudan\u00e7as de regulariza\u00e7\u00e3o como max_leaf_nodes=15 s\u00e3o robustas e n\u00e3o foram testadas recentemente com sucesso, enquanto + weekend e nh_gain=0,9 j\u00e1 tiveram ganhos pequenos ou negativos e s\u00e3o alternativas de menor prioridade.",
+   "tested": [
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0029,
+     "t": -2.78,
+     "gainRecent": -0.0032,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ weekend",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0,
+     "t": -0.32,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.9",
+     "horizon": "nextHour",
+     "weeksWon": 6,
+     "gain": 0.0008,
+     "t": 1.63,
+     "gainRecent": 0.0008,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7839,
+    "nextHour": 0.8677
+   },
+   "static": {
+    "dayAhead": 0.7839,
+    "nextHour": 0.8677
+   },
+   "seconds": 53.4
+  },
+  {
+   "week": "2026-07-27",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo segue abaixo da meta em dayAhead (0,7696 nas \u00faltimas 8 semanas contra 0,77) e a maior parte do erro est\u00e1 no vento do NE, ent\u00e3o priorizo mudan\u00e7as robustas e gerais; max_iter=800 e +dow j\u00e1 tiveram ganhos pequenos e positivos, e bias_fix=True \u00e9 a alternativa de corre\u00e7\u00e3o sistem\u00e1tica, mesmo com hist\u00f3rico negativo.",
+   "tested": [
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0004,
+     "t": 2.25,
+     "gainRecent": 0.0005,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ dow",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0,
+     "t": -0.48,
+     "gainRecent": 0.0002,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "bias_fix=True",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0,
+     "t": -0.14,
+     "gainRecent": 0.0,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.8356,
+    "nextHour": 0.9037
+   },
+   "static": {
+    "dayAhead": 0.8356,
+    "nextHour": 0.9037
+   },
+   "seconds": 77.1
+  },
+  {
+   "week": "2026-08-03",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O champion est\u00e1 abaixo da meta em dayAhead (0,7768 nas \u00faltimas oito semanas, gap -0,0267) e a maior parte do erro vem do vento no NE; as variantes de features de vento (wind_u, wind_v) s\u00e3o as mais alinhadas a esse diagn\u00f3stico, enquanto l2=3.0 \u00e9 uma regulariza\u00e7\u00e3o robusta que generaliza melhor que ajustes que s\u00f3 perseguem as semanas mais recentes.",
+   "tested": [
+    {
+     "change": "- wind_u",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0003,
+     "t": -1.66,
+     "gainRecent": -0.0005,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- wind_v",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0007,
+     "t": -3.09,
+     "gainRecent": -0.0008,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": -0.0,
+     "t": -0.2,
+     "gainRecent": 0.0002,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.8131,
+    "nextHour": 0.8876
+   },
+   "static": {
+    "dayAhead": 0.8131,
+    "nextHour": 0.8876
+   },
+   "seconds": 68.4
+  },
+  {
+   "week": "2026-08-10",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 0,034 abaixo da meta e o erro concentra-se no e\u00f3lico e no Nordeste; train_days=180 \u00e9 um ajuste que se re-ajusta com a janela recente e tende a generalizar, enquanto - month remove uma feature sazonal que testes anteriores mostraram quase neutra, e nh_gain=0.6 explora a dire\u00e7\u00e3o de ganho do nextHour ainda n\u00e3o testada, j\u00e1 que 0.7 e 1.0 pioraram.",
+   "tested": [
+    {
+     "change": "train_days=180",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0026,
+     "t": 3.19,
+     "gainRecent": 0.0008,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- month",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0004,
+     "t": -1.19,
+     "gainRecent": 0.0,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.6",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0106,
+     "t": -9.93,
+     "gainRecent": -0.0091,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.8397,
+    "nextHour": 0.9098
+   },
+   "static": {
+    "dayAhead": 0.8397,
+    "nextHour": 0.9098
+   },
+   "seconds": 49.1
+  },
+  {
+   "week": "2026-08-17",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado em vento (84%) e na regi\u00e3o NE (84%), enquanto o Sul tem acur\u00e1cia de apenas 0,56; por isso, vari\u00e1veis de previs\u00e3o de vento por regi\u00e3o e dire\u00e7\u00e3o do vento s\u00e3o as mudan\u00e7as mais alinhadas ao gargalo, embora o hist\u00f3rico mostre ganhos pequenos e n\u00e3o significativos.",
+   "tested": [
+    {
+     "change": "+ region_wind_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0006,
+     "t": 0.78,
+     "gainRecent": 0.0005,
+     "gainOtherHorizon": 0.0006,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ wind_dir",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0002,
+     "t": -0.86,
+     "gainRecent": -0.0004,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.841,
+    "nextHour": 0.9063
+   },
+   "static": {
+    "dayAhead": 0.841,
+    "nextHour": 0.9063
+   },
+   "seconds": 56.0
+  },
+  {
+   "week": "2026-08-24",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O champion est\u00e1 abaixo das metas nos dois horizontes, com maior parte do erro na regi\u00e3o NE e na fonte e\u00f3lica; as mudan\u00e7as de nh_gain e max_iter s\u00e3o ajustes gerais de modelo, e a mem\u00f3ria mostra que nh_gain=0.8 teve t positivo sem chegar ao limiar. Evito '+ region_radiation_fc' e '- cf_d2', que j\u00e1 foram rejeitados ou tiveram ganho negativo.",
+   "tested": [
+    {
+     "change": "nh_gain=0.8",
+     "horizon": "nextHour",
+     "weeksWon": 8,
+     "gain": 0.0003,
+     "t": 7.0,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0002,
+     "t": 1.4,
+     "gainRecent": 0.0,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.8302,
+    "nextHour": 0.8998
+   },
+   "static": {
+    "dayAhead": 0.8302,
+    "nextHour": 0.8998
+   },
+   "seconds": 49.6
+  },
+  {
+   "week": "2026-08-31",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado no vento e na regi\u00e3o NE (82% do erro), e a acur\u00e1cia de day-ahead segue abaixo da meta de 0,77 apenas em S, ent\u00e3o os ajustes precisam ser robustos. nh_gain=0.7 \u00e9 o \u00fanico ajuste com ganho de t positivo consistente nas semanas recentes (nh_gain=0.8 teve t=7,0 e ganho de 0,0003, e 0,6 foi claramente pior), sugerindo uma dire\u00e7\u00e3o promissora abaixo de 0,8; + region_radiation_fc cobre a diferen\u00e7a regional de solar com features de radia\u00e7\u00e3o por regi\u00e3o; - cloud \u00e9 uma tentativa de simplificar features com ganho pequeno e coerente, embora j\u00e1 testada sem sucesso.",
+   "tested": [
+    {
+     "change": "nh_gain=0.7",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0028,
+     "t": -12.01,
+     "gainRecent": -0.0026,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ region_radiation_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0,
+     "t": -0.19,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- cloud",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0009,
+     "t": -3.97,
+     "gainRecent": -0.0008,
+     "gainOtherHorizon": -0.0005,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.752,
+    "nextHour": 0.8623
+   },
+   "static": {
+    "dayAhead": 0.752,
+    "nextHour": 0.8623
+   },
+   "seconds": 59.1
+  },
+  {
+   "week": "2026-09-07",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "A acur\u00e1cia de dia seguinte est\u00e1 abaixo da meta (0,8116 nas \u00faltimas 8 semanas contra 0,77 de meta... e 0,7478 na \u00faltima semana) e o erro se concentra em e\u00f3lica (82%) e no Nordeste (81%), por isso priorizo ajustes robustos e adaptativos: remover cf_d2 testa a redund\u00e2ncia de features de fator de capacidade, enquanto min_samples_leaf=200 e train_days=365 buscam generaliza\u00e7\u00e3o sem perseguir as semanas mais recentes; train_days=365 j\u00e1 teve ganho positivo, mas sem passar no juiz.",
+   "tested": [
+    {
+     "change": "- cf_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0001,
+     "t": -0.55,
+     "gainRecent": -0.0,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0001,
+     "t": -0.36,
+     "gainRecent": 0.0002,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 8,
+     "gain": 0.0033,
+     "t": 4.27,
+     "gainRecent": 0.0028,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.8151,
+    "nextHour": 0.8985
+   },
+   "static": {
+    "dayAhead": 0.8151,
+    "nextHour": 0.8985
+   },
+   "seconds": 63.4
+  },
+  {
+   "week": "2026-09-14",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo est\u00e1 abaixo das metas em dayAhead (0,81 contra 0,77 j\u00e1 superada, mas com erro concentrado no vento NE e no S), e nh_gain tem sido o ajuste mais consistente; testar nh_gain=1.0 explora a dire\u00e7\u00e3o oposta ao 0,6-0,8 j\u00e1 rejeitado. Em seguida, + weekend e max_leaf_nodes=15 s\u00e3o alternativas de baixo risco j\u00e1 testadas sem ganho significativo.",
+   "tested": [
+    {
+     "change": "nh_gain=1.0",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0029,
+     "t": -6.49,
+     "gainRecent": -0.0023,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ weekend",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0001,
+     "t": -0.96,
+     "gainRecent": -0.0001,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": -0.0036,
+     "t": -7.44,
+     "gainRecent": -0.004,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.8491,
+    "nextHour": 0.9122
+   },
+   "static": {
+    "dayAhead": 0.8491,
+    "nextHour": 0.9122
+   },
+   "seconds": 53.3
+  },
+  {
+   "week": "2026-09-21",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo est\u00e1 abaixo das metas de dayAhead (0,8124 nas \u00faltimas quatro semanas contra 0,77 de meta, folga positiva) e nextHour (0,8953 contra 0,88), com maior erro concentrado em NE (79% do erro de e\u00f3lica). Como a mem\u00f3ria mostra que mudan\u00e7as de hiperpar\u00e2metros de ganho e profundidade foram rejeitadas, priorizo '+ dow' por capturar padr\u00f5es semanais de carga e de gera\u00e7\u00e3o, seguido de 'max_iter=800' e 'bias_fix=True', que s\u00e3o ajustes robustos e de baixo risco para generalizar nos pr\u00f3ximos meses.",
+   "tested": [
+    {
+     "change": "+ dow",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0002,
+     "t": 1.86,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 8,
+     "gain": 0.0004,
+     "t": 5.43,
+     "gainRecent": 0.0004,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "bias_fix=True",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0002,
+     "t": 0.84,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.8026,
+    "nextHour": 0.8835
+   },
+   "static": {
+    "dayAhead": 0.8026,
+    "nextHour": 0.8835
+   },
+   "seconds": 79.8
+  },
+  {
+   "week": "2026-09-28",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado em vento (79%) e na regi\u00e3o NE (78%), e a regi\u00e3o S tem acur\u00e1cia muito baixa (0,48); as varia\u00e7\u00f5es de vento (wind_u, wind_v) e temperatura s\u00e3o as menos testadas no cat\u00e1logo, e podem melhorar a generaliza\u00e7\u00e3o sem perseguir s\u00f3 as semanas recentes.",
+   "tested": [
+    {
+     "change": "- wind_u",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0001,
+     "t": -0.8,
+     "gainRecent": -0.0005,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- wind_v",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0005,
+     "t": -2.08,
+     "gainRecent": -0.0007,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- temperature",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": -0.0001,
+     "t": -0.53,
+     "gainRecent": -0.0003,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7824,
+    "nextHour": 0.8663
+   },
+   "static": {
+    "dayAhead": 0.7824,
+    "nextHour": 0.8663
+   },
+   "seconds": 80.2
+  },
+  {
+   "week": "2026-10-05",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo est\u00e1 abaixo da meta de dayAhead (0,8123 nas \u00faltimas quatro semanas contra 0,77 de meta, na verdade acima; a lacuna \u00e9 negativa apenas no \u00faltimo semana), e o erro se concentra no NE e na e\u00f3lica; train_days=180 teve o maior ganho recente com t alto e \u00e9 um ajuste de janela que generaliza, enquanto nh_gain=0.9 e l2=3.0 s\u00e3o ajustes de robustez com ganhos pequenos mas consistentes com o hist\u00f3rico.",
+   "tested": [
+    {
+     "change": "train_days=180",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.002,
+     "t": 1.82,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": -0.001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.9",
+     "horizon": "nextHour",
+     "weeksWon": 5,
+     "gain": 0.0004,
+     "t": 1.64,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0001,
+     "t": -0.42,
+     "gainRecent": -0.0,
+     "gainOtherHorizon": -0.0002,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.8477,
+    "nextHour": 0.9057
+   },
+   "static": {
+    "dayAhead": 0.8477,
+    "nextHour": 0.9057
+   },
+   "seconds": 57.4
+  },
+  {
+   "week": "2026-10-12",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado em vento (76%) e na regi\u00e3o NE (77%), e o S tem acur\u00e1cia baixa (0,50); wind_dir e region_wind_fc atacam diretamente a previs\u00e3o de vento regional, sem repetir as trocas de features j\u00e1 reprovadas no hist\u00f3rico.",
+   "tested": [
+    {
+     "change": "+ wind_dir",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0003,
+     "t": 1.99,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": 0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ region_wind_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0007,
+     "t": 1.75,
+     "gainRecent": 0.0003,
+     "gainOtherHorizon": 0.0006,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7316,
+    "nextHour": 0.8374
+   },
+   "static": {
+    "dayAhead": 0.7316,
+    "nextHour": 0.8374
+   },
+   "seconds": 61.5
+  },
+  {
+   "week": "2026-10-19",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 0,024 abaixo da meta e a \u00faltima semana caiu para 0,7278, com erro concentrado em NE e no eixo e\u00f3lico; por isso priorizo blend_ons, que \u00e9 uma configura\u00e7\u00e3o robusta e pouco ajustada \u00e0s semanas recentes, seguido de max_iter=400 e nh_gain=0,8, que j\u00e1 mostraram ganhos pequenos mas consistentes em janelas anteriores.",
+   "tested": [
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 8,
+     "gain": 0.0009,
+     "t": 10.41,
+     "gainRecent": 0.0009,
+     "gainOtherHorizon": -0.0001,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.8",
+     "horizon": "nextHour",
+     "weeksWon": 8,
+     "gain": 0.0003,
+     "t": 6.49,
+     "gainRecent": 0.0002,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "blend_ons=True",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": 0.0,
+     "t": 0.0,
+     "gainRecent": 0.0,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7834,
+    "nextHour": 0.8694
+   },
+   "static": {
+    "dayAhead": 0.7834,
+    "nextHour": 0.8694
+   },
+   "seconds": 65.0
+  },
+  {
+   "week": "2026-10-26",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Dayahead est\u00e1 0,017 abaixo da meta e o erro se concentra no NE (75% do erro) e na e\u00f3lica (73%), por isso region_radiation_fc, que adiciona previs\u00e3o regional de radia\u00e7\u00e3o, \u00e9 a aposta mais alinhada ao gargalo solar/regional; nh_gain=0,7 mant\u00e9m o nextHour perto da meta, embora o hist\u00f3rico de nh_gain seja irregular.",
+   "tested": [
+    {
+     "change": "+ region_radiation_fc",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0002,
+     "t": 0.83,
+     "gainRecent": 0.0004,
+     "gainOtherHorizon": -0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "nh_gain=0.7",
+     "horizon": "nextHour",
+     "weeksWon": 0,
+     "gain": -0.0029,
+     "t": -9.97,
+     "gainRecent": -0.0028,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.681,
+    "nextHour": 0.8145
+   },
+   "static": {
+    "dayAhead": 0.681,
+    "nextHour": 0.8145
+   },
+   "seconds": 45.8
+  }
+ ]
+}

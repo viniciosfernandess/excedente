@@ -1,0 +1,2181 @@
+{
+ "summary": {
+  "engine": "congestion",
+  "architect": "claude",
+  "sabotage": false,
+  "targets": {
+   "dayAhead": 0.55,
+   "nextHour": 0.82
+  },
+  "start": {
+   "features": [
+    "hour",
+    "dow",
+    "month",
+    "holiday",
+    "wind",
+    "wind_cube",
+    "rad",
+    "cloud",
+    "cf7",
+    "cap",
+    "pot_fc",
+    "pot_ratio",
+    "ev_d1",
+    "ev_last",
+    "rate_d1",
+    "rate_last",
+    "ev_d2",
+    "ev_mean7",
+    "rate_d2",
+    "rate_mean7",
+    "evd_d2",
+    "evd_mean7",
+    "evd_mean28",
+    "load7_NE",
+    "load7_SE",
+    "load_fc_region",
+    "prog_ren_region",
+    "gap_region",
+    "kind_code",
+    "pool_code",
+    "cmo_region",
+    "inflex_region",
+    "netx_last",
+    "netx_d1",
+    "netx_d2",
+    "netx_mean7"
+   ],
+   "learning_rate": 0.04,
+   "max_iter": 700,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 100,
+   "l2": 1.0
+  },
+  "final": {
+   "features": [
+    "hour",
+    "dow",
+    "month",
+    "holiday",
+    "wind",
+    "wind_cube",
+    "rad",
+    "cloud",
+    "cf7",
+    "cap",
+    "pot_fc",
+    "pot_ratio",
+    "ev_d1",
+    "ev_last",
+    "rate_d1",
+    "rate_last",
+    "ev_d2",
+    "ev_mean7",
+    "rate_d2",
+    "rate_mean7",
+    "evd_d2",
+    "evd_mean7",
+    "evd_mean28",
+    "load7_NE",
+    "load7_SE",
+    "load_fc_region",
+    "prog_ren_region",
+    "gap_region",
+    "kind_code",
+    "pool_code",
+    "cmo_region",
+    "inflex_region",
+    "netx_last",
+    "netx_d1",
+    "netx_d2",
+    "netx_mean7"
+   ],
+   "learning_rate": 0.04,
+   "max_iter": 700,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 100,
+   "l2": 1.0,
+   "train_days": 365
+  },
+  "versions": 7,
+  "rollbacks": 1,
+  "weeks": 43,
+  "outcome": {
+   "dayAhead": 0.5179,
+   "nextHour": 0.7788
+  },
+  "static": {
+   "dayAhead": 0.5123,
+   "nextHour": 0.7788
+  },
+  "apiSpentTotalUsd": 2.6489,
+  "seconds": 27111
+ },
+ "weeks": [
+  {
+   "week": "2026-01-05",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro concentra-se nas faixas 12-17h e 06-11h e no tipo gargalo, com acur\u00e1cia negativa na manh\u00e3; adicionar a raz\u00e3o de corte ONS e o n\u00edvel hor\u00e1rio m\u00e9dio de 28 dias s\u00e3o ajustes adaptativos que tendem a generalizar, e remover load7_NE reduz uma vari\u00e1vel de carga possivelmente redundante.",
+   "tested": [
+    {
+     "change": "+ ons_cut_ratio",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0103,
+     "t": -2.34,
+     "gainRecent": -0.0133,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ evh_mean28",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0015,
+     "t": 0.71,
+     "gainRecent": 0.0103,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- load7_NE",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0075,
+     "t": -1.51,
+     "gainRecent": -0.013,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.4298,
+    "nextHour": 0.7809
+   },
+   "static": {
+    "dayAhead": 0.4298,
+    "nextHour": 0.7809
+   },
+   "seconds": 7833.2
+  },
+  {
+   "week": "2026-01-12",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 0,09 abaixo da meta, com erro concentrado em 06-11h e no segmento p\u00e1tio fora de gargalo; features de desvio renov\u00e1vel m\u00e9dio e regulariza\u00e7\u00e3o de evento m\u00e9dio s\u00e3o ajustes que generalizam, e mais itera\u00e7\u00f5es podem melhorar o ajuste sem perseguir s\u00f3 as \u00faltimas semanas. Mem\u00f3ria recente mostra que trocas de features ad hoc n\u00e3o superaram o ru\u00eddo, ent\u00e3o priorizo mudan\u00e7as estruturais leves.",
+   "tested": [
+    {
+     "change": "+ devren_mean7",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0023,
+     "t": -0.25,
+     "gainRecent": -0.0066,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ reg_ev_mean7",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0061,
+     "t": -1.23,
+     "gainRecent": -0.008,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.006,
+     "t": 0.43,
+     "gainRecent": -0.0088,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.4829,
+    "nextHour": 0.8024
+   },
+   "static": {
+    "dayAhead": 0.4829,
+    "nextHour": 0.8024
+   },
+   "seconds": 223.1
+  },
+  {
+   "week": "2026-01-19",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro concentra-se em 06-11h e em p\u00e1tio fora de gargalo, com sinal de sobreajuste recente; regularizar a \u00e1rvore (folhas menores e maior penaliza\u00e7\u00e3o L2) tende a generalizar melhor nas pr\u00f3ximas semanas, sem perseguir ru\u00eddo das \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0018,
+     "t": 0.47,
+     "gainRecent": 0.0059,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0091,
+     "t": -1.54,
+     "gainRecent": -0.0076,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0067,
+     "t": -0.2,
+     "gainRecent": -0.0,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.564,
+    "nextHour": 0.8195
+   },
+   "static": {
+    "dayAhead": 0.564,
+    "nextHour": 0.8195
+   },
+   "seconds": 248.0
+  },
+  {
+   "week": "2026-01-26",
+   "version": 1,
+   "architect": "Claude Opus 5.5",
+   "rationale": "O day-ahead est\u00e1 0,047 abaixo da meta, com os erros concentrados nas horas diurnas (06-17h) e em p\u00e1tio fora de gargalo, o que sugere mudan\u00e7a de regime solar. Por isso priorizo configura\u00e7\u00f5es adaptativas re-ajustadas semanalmente (limiar recente e janela de treino de 365 dias), que generalizam melhor. Tamb\u00e9m testo o desvio renov\u00e1vel mais recente (devren_last), j\u00e1 que a m\u00e9dia de 7 dias e os ajustes de regulariza\u00e7\u00e3o e capacidade n\u00e3o deram ganho.",
+   "tested": [
+    {
+     "change": "recent_threshold=True",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.001,
+     "t": 0.54,
+     "gainRecent": 0.007,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": 0.0,
+     "t": 0.0,
+     "gainRecent": 0.0,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ devren_last",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0109,
+     "t": -1.36,
+     "gainRecent": -0.0167,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.3312,
+    "nextHour": 0.7514
+   },
+   "static": {
+    "dayAhead": 0.3312,
+    "nextHour": 0.7514
+   },
+   "seconds": 261.6
+  },
+  {
+   "week": "2026-02-02",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro do dia seguinte est\u00e1 concentrado em p\u00e1tio fora de gargalo e nas faixas 06-11h e 12-17h, e as variantes de features de ev/evd ainda n\u00e3o foram testadas com regulariza\u00e7\u00e3o, por isso propomos reg_evd_d2 como sinal de din\u00e2mica recente. Ajustes de complexidade (max_leaf_nodes=63 e l2=0.0) s\u00e3o robustos e podem ajudar sem perseguir as \u00faltimas semanas, embora a mem\u00f3ria mostre l2 e leaves reduzidos sem ganho.",
+   "tested": [
+    {
+     "change": "+ reg_evd_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0035,
+     "t": -0.77,
+     "gainRecent": -0.0044,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=63",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0061,
+     "t": 1.06,
+     "gainRecent": -0.0141,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=0.0",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0052,
+     "t": 1.38,
+     "gainRecent": -0.0055,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.4368,
+    "nextHour": 0.7116
+   },
+   "static": {
+    "dayAhead": 0.4368,
+    "nextHour": 0.7116
+   },
+   "seconds": 315.3
+  },
+  {
+   "week": "2026-02-09",
+   "version": 1,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro concentra-se nas faixas 06-11h e 12-17h e no p\u00e1tio fora de gargalo, com day-ahead ainda abaixo da meta; remover ev_d2 e ajustar max_iter e train_days s\u00e3o mudan\u00e7as robustas e de ajuste peri\u00f3dico, sem perseguir apenas as \u00faltimas semanas, j\u00e1 que a mem\u00f3ria mostra que acrescentar features de devren e reg_ev n\u00e3o gerou ganho.",
+   "tested": [
+    {
+     "change": "- ev_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0028,
+     "t": -1.01,
+     "gainRecent": -0.0062,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.008,
+     "t": 2.18,
+     "gainRecent": 0.0094,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=180",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0256,
+     "t": -0.48,
+     "gainRecent": -0.0354,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.3013,
+    "nextHour": 0.6984
+   },
+   "static": {
+    "dayAhead": 0.3013,
+    "nextHour": 0.6984
+   },
+   "seconds": 268.8
+  },
+  {
+   "week": "2026-02-16",
+   "version": 2,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro concentra-se nas faixas 06-17h (cerca de 86% do erro) e no p\u00e1tio fora de gargalo e sist\u00eamico, enquanto o dayAhead segue 0,14 abaixo da meta; devren_d1 adiciona uma vari\u00e1vel de renov\u00e1vel defasada que tende a generalizar, ons_cut \u00e9 um ajuste re-estimado semanalmente e min_samples_leaf=40 foge do limite de folhas grandes que vem sendo testado sem sucesso, com ganhos marginais em regimes recentes.",
+   "tested": [
+    {
+     "change": "+ devren_d1",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0198,
+     "t": 2.46,
+     "gainRecent": 0.0051,
+     "gainOtherHorizon": 0.0,
+     "accepted": true,
+     "verdict": "aprovado"
+    },
+    {
+     "change": "+ ons_cut",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0133,
+     "t": 1.4,
+     "gainRecent": -0.0058,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=40",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0087,
+     "t": 0.29,
+     "gainRecent": -0.0186,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": "+ devren_d1",
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.3802,
+    "nextHour": 0.6791
+   },
+   "static": {
+    "dayAhead": 0.3971,
+    "nextHour": 0.6791
+   },
+   "seconds": 388.1
+  },
+  {
+   "week": "2026-02-23",
+   "version": 2,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Os erros est\u00e3o concentrados nas faixas 06-11h e 12-17h e no segmento p\u00e1tio fora de gargalo e sist\u00eamico, onde o modelo ainda perde para o recipe de 2025; reg_ev_last adiciona um sinal regional de evento que pode captar essa din\u00e2mica de forma mais geral, e a remo\u00e7\u00e3o de evd_mean28 testa se uma feature de m\u00e9dia longa est\u00e1 atrapalhando a adapta\u00e7\u00e3o \u00e0s semanas recentes.",
+   "tested": [
+    {
+     "change": "+ reg_ev_last",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0016,
+     "t": -0.18,
+     "gainRecent": -0.0021,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- evd_mean28",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0043,
+     "t": -1.18,
+     "gainRecent": 0.0001,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.4805,
+    "nextHour": 0.6364
+   },
+   "static": {
+    "dayAhead": 0.4586,
+    "nextHour": 0.6364
+   },
+   "seconds": 324.0
+  },
+  {
+   "week": "2026-03-02",
+   "version": 3,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campe\u00e3o est\u00e1 bem abaixo das metas (dayAhead 0,44 contra 0,55; nextHour 0,77 contra 0,82) e os erros se concentram em 12-17h e 06-11h e no tipo sist\u00eamico. ons_cut_ratio \u00e9 um ajuste de corte que pode generalizar para cortes de gera\u00e7\u00e3o, e evh_mean28 \u00e9 uma m\u00e9dia m\u00f3vel de 28 dias por hora, mais est\u00e1vel que as m\u00e9dias de semana; ambas s\u00e3o candidatas plaus\u00edveis, embora na mem\u00f3ria tenham ficado abaixo do limiar de aprova\u00e7\u00e3o.",
+   "tested": [
+    {
+     "change": "+ ons_cut_ratio",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.003,
+     "t": -1.74,
+     "gainRecent": -0.0209,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ evh_mean28",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0186,
+     "t": 2.11,
+     "gainRecent": 0.007,
+     "gainOtherHorizon": 0.0,
+     "accepted": true,
+     "verdict": "aprovado"
+    }
+   ],
+   "promoted": "+ evh_mean28",
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.1923,
+    "nextHour": 0.6503
+   },
+   "static": {
+    "dayAhead": 0.1633,
+    "nextHour": 0.6503
+   },
+   "seconds": 358.0
+  },
+  {
+   "week": "2026-03-09",
+   "version": 3,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campe\u00e3o est\u00e1 longe das metas (dayAhead 0.17 na \u00faltima semana, gap 0.23), com erro concentrado nas faixas 06-11h e 12-17h e no tipo gargalo; devren_mean7 \u00e9 uma m\u00e9dia m\u00f3vel de desvio renov\u00e1vel que generaliza melhor que os ajustes recentes do dia, e remover load7_SE testa uma feature regional de carga ainda sem evid\u00eancia de ganho. max_iter=800 fica como op\u00e7\u00e3o robusta de baixo risco, j\u00e1 que o hist\u00f3rico de itera\u00e7\u00f5es tem sinais fracos.",
+   "tested": [
+    {
+     "change": "+ devren_mean7",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0066,
+     "t": 0.02,
+     "gainRecent": 0.0081,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- load7_SE",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.002,
+     "t": 0.11,
+     "gainRecent": -0.0024,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": -0.001,
+     "t": 0.31,
+     "gainRecent": -0.0009,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.131,
+    "nextHour": 0.7917
+   },
+   "static": {
+    "dayAhead": 0.1308,
+    "nextHour": 0.7917
+   },
+   "seconds": 424.2
+  },
+  {
+   "week": "2026-03-16",
+   "version": 3,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 muito abaixo da meta (0,18 nas \u00faltimas quatro semanas contra 0,55), e o erro se concentra nas faixas 12-17h e 06-11h e em gargalo. Proponho testar reg_ev_mean7, que ainda n\u00e3o foi testado com sucesso, e retirar rate_d2 como ajuste de robustez, al\u00e9m de min_samples_leaf=200 para generalizar melhor, j\u00e1 que o memorial mostra que mudan\u00e7as de hiperpar\u00e2metros t\u00eam ganhos pequenos e ruidosos.",
+   "tested": [
+    {
+     "change": "+ reg_ev_mean7",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0042,
+     "t": -1.41,
+     "gainRecent": -0.0135,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- rate_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0022,
+     "t": -0.98,
+     "gainRecent": -0.0067,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0091,
+     "t": 0.27,
+     "gainRecent": -0.0018,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.3516,
+    "nextHour": 0.6486
+   },
+   "static": {
+    "dayAhead": 0.3089,
+    "nextHour": 0.6486
+   },
+   "seconds": 429.3
+  },
+  {
+   "week": "2026-03-23",
+   "version": 3,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O champion est\u00e1 muito abaixo da meta de dayAhead (0,18 nas \u00faltimas quatro semanas contra alvo de 0,55) e o erro se concentra em gargalo e nas faixas 06-11h e 12-17h; devren_last \u00e9 a extens\u00e3o natural do devren_d1, que j\u00e1 foi aprovado, e captura o desvio renov\u00e1vel mais recente de forma adaptativa, sem depender s\u00f3 das semanas mais recentes.",
+   "tested": [
+    {
+     "change": "+ devren_last",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.013,
+     "t": 0.77,
+     "gainRecent": 0.0064,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.292,
+    "nextHour": 0.5806
+   },
+   "static": {
+    "dayAhead": 0.3025,
+    "nextHour": 0.5806
+   },
+   "seconds": 255.3
+  },
+  {
+   "week": "2026-03-30",
+   "version": 4,
+   "architect": "Claude Opus 5.5",
+   "rationale": "Antes da entrada de devren_d1 e evh_mean28, l2=0.0 e max_leaf_nodes=63 foram as mudan\u00e7as de modelo com melhor sinal (t 1.38 e 1.06), e vale retest\u00e1-las com o campe\u00e3o atual para captar os erros de gargalo e sist\u00eamico nas faixas de 06-17h. O recent_threshold=True \u00e9 um ajuste adaptativo, re-ajustado toda semana, que pode ajudar a generalizar diante da queda recente do dayAhead.",
+   "tested": [
+    {
+     "change": "l2=0.0",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0034,
+     "t": -0.22,
+     "gainRecent": -0.0072,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=63",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0057,
+     "t": 0.51,
+     "gainRecent": 0.0077,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "recent_threshold=True",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0301,
+     "t": 3.53,
+     "gainRecent": 0.0297,
+     "gainOtherHorizon": 0.0,
+     "accepted": true,
+     "verdict": "aprovado"
+    }
+   ],
+   "promoted": "recent_threshold=True",
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.3649,
+    "nextHour": 0.7073
+   },
+   "static": {
+    "dayAhead": 0.3475,
+    "nextHour": 0.7073
+   },
+   "seconds": 367.9
+  },
+  {
+   "week": "2026-04-06",
+   "version": 4,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 muito distante da meta (0,148 nas \u00faltimas quatro semanas contra alvo de 0,55) e o erro concentra-se em gargalo e nas faixas 06-11h e 12-17h, por isso priorizo ajustes robustos de treino e uma feature de regress\u00e3o de evd_d2 que pode capturar o padr\u00e3o recente; max_iter=400 teve t=2,18 na mem\u00f3ria e pode generalizar melhor.",
+   "tested": [
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0169,
+     "t": 3.77,
+     "gainRecent": 0.0309,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ reg_evd_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0078,
+     "t": -0.97,
+     "gainRecent": 0.0038,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.3282,
+    "nextHour": 0.6727
+   },
+   "static": {
+    "dayAhead": 0.3045,
+    "nextHour": 0.6727
+   },
+   "seconds": 449.9
+  },
+  {
+   "week": "2026-04-13",
+   "version": 4,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro concentra-se em gargalo e sist\u00eamico nas faixas 06-17h, e ons_cut ainda n\u00e3o foi testado com a configura\u00e7\u00e3o atual, podendo capturar cortes de gera\u00e7\u00e3o que afetam esses regimes. min_samples_leaf=40 \u00e9 um ajuste robusto de regulariza\u00e7\u00e3o que pode generalizar melhor ao longo dos pr\u00f3ximos meses.",
+   "tested": [
+    {
+     "change": "+ ons_cut",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0022,
+     "t": 0.75,
+     "gainRecent": 0.0085,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=40",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0006,
+     "t": -0.04,
+     "gainRecent": -0.0006,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.2065,
+    "nextHour": 0.6667
+   },
+   "static": {
+    "dayAhead": 0.2336,
+    "nextHour": 0.6667
+   },
+   "seconds": 485.8
+  },
+  {
+   "week": "2026-04-20",
+   "version": 4,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro concentra-se em gargalo e nas faixas 06-11h e 12-17h, e o dayAhead est\u00e1 longe da meta (0,2162 contra 0,55); prop\u00f5e-se testar a adi\u00e7\u00e3o de reg_ev_last, que captura regime recente de ev sem depender s\u00f3 de janelas curtas, e a remo\u00e7\u00e3o de load7_NE, uma feature de carga regional com pouco ganho hist\u00f3rico, al\u00e9m de max_leaf_nodes=15 para reduzir sobreajuste em regimes inst\u00e1veis.",
+   "tested": [
+    {
+     "change": "+ reg_ev_last",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0136,
+     "t": 0.7,
+     "gainRecent": 0.0142,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- load7_NE",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0061,
+     "t": 0.08,
+     "gainRecent": 0.0015,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.025,
+     "t": 1.49,
+     "gainRecent": 0.0439,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.3649,
+    "nextHour": 0.6803
+   },
+   "static": {
+    "dayAhead": 0.344,
+    "nextHour": 0.6803
+   },
+   "seconds": 650.7
+  },
+  {
+   "week": "2026-04-27",
+   "version": 4,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Gargalo e sist\u00eamico concentram o erro, e ons_cut_ratio captura o corte de gera\u00e7\u00e3o diretamente, sem ser um ajuste s\u00f3 para as \u00faltimas semanas. Como o dayAhead segue longe da meta, testo tamb\u00e9m a remo\u00e7\u00e3o de ev_d2 e l2=3.0 para estabilizar o modelo sem depender de recortes recentes.",
+   "tested": [
+    {
+     "change": "+ ons_cut_ratio",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.002,
+     "t": 0.53,
+     "gainRecent": 0.0087,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- ev_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0102,
+     "t": -1.28,
+     "gainRecent": -0.0221,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.013,
+     "t": -2.16,
+     "gainRecent": -0.017,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.3382,
+    "nextHour": 0.768
+   },
+   "static": {
+    "dayAhead": 0.3093,
+    "nextHour": 0.768
+   },
+   "seconds": 763.3
+  },
+  {
+   "week": "2026-05-04",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 muito abaixo da meta (0,29 contra 0,55), com o maior erro no gargalo e nas faixas 06-11h e 12-17h; devren_mean7 \u00e9 uma m\u00e9dia adaptativa do desvio de renov\u00e1veis, que tende a generalizar melhor que ajustes que s\u00f3 perseguem as \u00faltimas semanas. Remover cloud testa se a vari\u00e1vel saturada de nuvens est\u00e1 adicionando ru\u00eddo, e max_iter=800 \u00e9 um ajuste robusto e barato de testar.",
+   "tested": [
+    {
+     "change": "+ devren_mean7",
+     "horizon": "dayAhead",
+     "weeksWon": 8,
+     "gain": 0.0242,
+     "t": 2.68,
+     "gainRecent": 0.0204,
+     "gainOtherHorizon": 0.0,
+     "accepted": true,
+     "verdict": "aprovado"
+    },
+    {
+     "change": "- cloud",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0136,
+     "t": -0.82,
+     "gainRecent": -0.0153,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0002,
+     "t": -0.42,
+     "gainRecent": -0.0004,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": "+ devren_mean7",
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.4673,
+    "nextHour": 0.7688
+   },
+   "static": {
+    "dayAhead": 0.4482,
+    "nextHour": 0.7688
+   },
+   "seconds": 810.4
+  },
+  {
+   "week": "2026-05-11",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro concentra-se em gargalo e nas faixas 06-11h e 12-17h, e o dayAhead ainda est\u00e1 longe da meta; a mem\u00f3ria mostra que recent_threshold e as adi\u00e7\u00f5es de devren/evh j\u00e1 foram aprovadas, ent\u00e3o testo um regularizador de evento (reg_ev_mean7), a remo\u00e7\u00e3o de evd_mean28 (sinal de longo prazo que pode n\u00e3o generalizar) e uma folha mais robusta (min_samples_leaf=200), que tende a generalizar melhor entre semanas.",
+   "tested": [
+    {
+     "change": "+ reg_ev_mean7",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0009,
+     "t": -0.38,
+     "gainRecent": 0.0022,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- evd_mean28",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": 0.0002,
+     "t": -0.39,
+     "gainRecent": -0.001,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0051,
+     "t": 0.3,
+     "gainRecent": 0.008,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.2347,
+    "nextHour": 0.7489
+   },
+   "static": {
+    "dayAhead": 0.2269,
+    "nextHour": 0.7489
+   },
+   "seconds": 748.0
+  },
+  {
+   "week": "2026-05-18",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campe\u00e3o est\u00e1 longe da meta de dia seguinte (0,20 de lacuna) e o erro concentra-se em gargalo e p\u00e1tio fora de gargalo; devren_last \u00e9 um ajuste de rec\u00eancia com hist\u00f3rico de ganho positivo, e a remo\u00e7\u00e3o de rate_d2 testa uma redu\u00e7\u00e3o de ru\u00eddo sem alterar o horizonte pr\u00f3ximo-hora.",
+   "tested": [
+    {
+     "change": "+ devren_last",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0281,
+     "t": -1.83,
+     "gainRecent": -0.0227,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- rate_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0042,
+     "t": -0.3,
+     "gainRecent": -0.0036,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.4555,
+    "nextHour": 0.8057
+   },
+   "static": {
+    "dayAhead": 0.4707,
+    "nextHour": 0.8057
+   },
+   "seconds": 654.6
+  },
+  {
+   "week": "2026-05-25",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O erro est\u00e1 concentrado nas faixas 12-23h e no tipo gargalo, e o dayAhead segue longe da meta; por isso priorizo capacidade do modelo (max_leaf_nodes=63), que na mem\u00f3ria teve ganho positivo, e uma janela de treino mais longa (train_days=365) para generalizar melhor nos pr\u00f3ximos meses sem perseguir s\u00f3 as \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "max_leaf_nodes=63",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0105,
+     "t": -1.5,
+     "gainRecent": -0.0158,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0003,
+     "t": -0.04,
+     "gainRecent": -0.0029,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.3925,
+    "nextHour": 0.7445
+   },
+   "static": {
+    "dayAhead": 0.3885,
+    "nextHour": 0.7445
+   },
+   "seconds": 747.2
+  },
+  {
+   "week": "2026-06-01",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campe\u00e3o est\u00e1 longe da meta de dayAhead (0,41 contra 0,55) e o erro concentra-se em gargalo e nas faixas 12-17h e 18-23h, onde reg_evd_d2 pode captar a din\u00e2mica de evd recente; max_iter=400 \u00e9 um ajuste robusto de regulariza\u00e7\u00e3o que j\u00e1 mostrou ganho t=3,77 no hist\u00f3rico, sem depender s\u00f3 das \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "+ reg_evd_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0027,
+     "t": 0.55,
+     "gainRecent": 0.0049,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0021,
+     "t": 1.33,
+     "gainRecent": 0.0021,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.4913,
+    "nextHour": 0.7976
+   },
+   "static": {
+    "dayAhead": 0.5044,
+    "nextHour": 0.7976
+   },
+   "seconds": 566.7
+  },
+  {
+   "week": "2026-06-08",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 0,115 abaixo da meta, com maior erro em p\u00e1tio fora de gargalo e gargalo, e o ons_cut \u00e9 a \u00fanica feature nova ligada a restri\u00e7\u00f5es de corte que pode explicar esses erros de forma duradoura. O min_samples_leaf=40 \u00e9 um ajuste de robustez do modelo, mas tem hist\u00f3rico fraco (t\u22480), ent\u00e3o fica como segunda op\u00e7\u00e3o; train_days e recent_threshold ficam de fora por j\u00e1 terem sido testados ou por tenderem a superajustar as semanas recentes.",
+   "tested": [
+    {
+     "change": "+ ons_cut",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0001,
+     "t": 0.14,
+     "gainRecent": -0.0029,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=40",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": -0.0021,
+     "t": 0.78,
+     "gainRecent": -0.0056,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.5225,
+    "nextHour": 0.7856
+   },
+   "static": {
+    "dayAhead": 0.5208,
+    "nextHour": 0.7856
+   },
+   "seconds": 617.6
+  },
+  {
+   "week": "2026-06-15",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Os erros concentram-se em gargalo e nas faixas 12-17h e 18-23h, e o dayAhead ainda est\u00e1 0,086 abaixo da meta, ent\u00e3o buscamos ajustes robustos. max_leaf_nodes=15 reduz complexidade e teve ganho positivo em mem\u00f3ria, enquanto reg_ev_last adiciona um sinal de regulariza\u00e7\u00e3o recente ainda n\u00e3o testado com sucesso.",
+   "tested": [
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0023,
+     "t": -0.33,
+     "gainRecent": -0.004,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ reg_ev_last",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0051,
+     "t": 0.43,
+     "gainRecent": 0.0043,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.4677,
+    "nextHour": 0.8114
+   },
+   "static": {
+    "dayAhead": 0.4475,
+    "nextHour": 0.8114
+   },
+   "seconds": 605.6
+  },
+  {
+   "week": "2026-06-22",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Os erros concentram-se em gargalo e nas faixas 06-11h e 18-23h, e o modelo segue abaixo da meta no dayAhead; remover ev_d2 e aumentar a regulariza\u00e7\u00e3o l2 s\u00e3o ajustes robustos, e ons_cut_ratio acrescenta um sinal de corte que pode generalizar, embora seus testes anteriores tenham sido pouco conclusivos.",
+   "tested": [
+    {
+     "change": "- ev_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0015,
+     "t": -1.04,
+     "gainRecent": 0.0013,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0003,
+     "t": -0.7,
+     "gainRecent": -0.0018,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ ons_cut_ratio",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0023,
+     "t": 1.06,
+     "gainRecent": 0.0014,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6397,
+    "nextHour": 0.8512
+   },
+   "static": {
+    "dayAhead": 0.6146,
+    "nextHour": 0.8512
+   },
+   "seconds": 735.8
+  },
+  {
+   "week": "2026-06-29",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campe\u00e3o est\u00e1 abaixo da meta de dayAhead (faltam 0,0164) e perto na nextHour; os erros se concentram em gargalo e p\u00e1tio fora de gargalo, onde vari\u00e1veis de carga regional podem ajudar. Testo a remo\u00e7\u00e3o de load7_NE (que j\u00e1 foi testada sem aprova\u00e7\u00e3o) apenas se for proposta alternativa; priorizo max_iter=800 como ajuste robusto e reavalio cloud, cuja remo\u00e7\u00e3o foi negativa mas a inclus\u00e3o \u00e9 coerente com a generaliza\u00e7\u00e3o do modelo.",
+   "tested": [
+    {
+     "change": "- load7_NE",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0059,
+     "t": -2.73,
+     "gainRecent": -0.0043,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": -0.0095,
+     "t": -3.66,
+     "gainRecent": -0.0109,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- cloud",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0014,
+     "t": -0.46,
+     "gainRecent": -0.0001,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.723,
+    "nextHour": 0.8549
+   },
+   "static": {
+    "dayAhead": 0.6931,
+    "nextHour": 0.8549
+   },
+   "seconds": 734.5
+  },
+  {
+   "week": "2026-07-06",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead ainda est\u00e1 abaixo da meta (0,55) e os erros se concentram em gargalo e nas faixas 06-11h e 12-17h; adicionar reg_ev_mean7 e reduzir a folga de folhas (min_samples_leaf=200) buscam regulariza\u00e7\u00e3o mais robusta, e remover evd_mean28 testa simplifica\u00e7\u00e3o, sem perseguir apenas as \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "+ reg_ev_mean7",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0052,
+     "t": -1.16,
+     "gainRecent": -0.0082,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0023,
+     "t": 1.27,
+     "gainRecent": 0.0012,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- evd_mean28",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0119,
+     "t": 3.63,
+     "gainRecent": 0.0136,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7004,
+    "nextHour": 0.8501
+   },
+   "static": {
+    "dayAhead": 0.6767,
+    "nextHour": 0.8501
+   },
+   "seconds": 753.9
+  },
+  {
+   "week": "2026-07-13",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O alvo dayAhead est\u00e1 0,079 abaixo e o modelo ainda perde para o recipe de 2025 em semanas recentes; devren_last tende a generalizar pela adi\u00e7\u00e3o de defasagem de desvio renov\u00e1vel, enquanto a remo\u00e7\u00e3o de rate_d2 e l2=0.0 testam simplifica\u00e7\u00e3o e regulariza\u00e7\u00e3o robusta sem perseguir s\u00f3 as \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "+ devren_last",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.001,
+     "t": 0.26,
+     "gainRecent": 0.0092,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- rate_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.005,
+     "t": 0.82,
+     "gainRecent": 0.0102,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=0.0",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": 0.0055,
+     "t": 1.01,
+     "gainRecent": 0.0134,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6767,
+    "nextHour": 0.8247
+   },
+   "static": {
+    "dayAhead": 0.6522,
+    "nextHour": 0.8247
+   },
+   "seconds": 724.3
+  },
+  {
+   "week": "2026-07-20",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo est\u00e1 abaixo da meta de dayAhead (-0,093) e nextHour (-0,037), com erro concentrado em gargalo e nas horas 06-11h e 12-17h. Testar train_days=365 favorece ajuste mais robusto e menos dependente das semanas recentes, e max_leaf_nodes=63 oferece mais capacidade para capturar padr\u00f5es de gargalo, embora o hist\u00f3rico desta \u00faltima mudan\u00e7a tenha sido negativo.",
+   "tested": [
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0066,
+     "t": -3.53,
+     "gainRecent": -0.0027,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=63",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.005,
+     "t": 1.53,
+     "gainRecent": 0.0026,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6277,
+    "nextHour": 0.7791
+   },
+   "static": {
+    "dayAhead": 0.6519,
+    "nextHour": 0.7791
+   },
+   "seconds": 568.4
+  },
+  {
+   "week": "2026-07-27",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campo dayAhead est\u00e1 0,11 abaixo da meta e o nextHour 0,026 abaixo; as faixas 12-17h e o slice sist\u00eamico t\u00eam erro grande. Testo primeiro + reg_evd_d2, que ataca a rela\u00e7\u00e3o de evd com horizonte d2 e aparece como sinal positivo, seguido de ajustes de robustez (max_iter=400, train_days=180) que se mant\u00eam em re-treino semanal.",
+   "tested": [
+    {
+     "change": "+ reg_evd_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0,
+     "t": 0.31,
+     "gainRecent": 0.0034,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0089,
+     "t": 3.58,
+     "gainRecent": 0.0133,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "train_days=180",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0115,
+     "t": -1.17,
+     "gainRecent": 0.0029,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7232,
+    "nextHour": 0.8364
+   },
+   "static": {
+    "dayAhead": 0.7292,
+    "nextHour": 0.8364
+   },
+   "seconds": 511.3
+  },
+  {
+   "week": "2026-08-03",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O modelo est\u00e1 muito abaixo da meta de dayAhead (0,73 contra 0,55 com folga positiva, mas o erro concentra-se em 06-11h e 12-17h e em gargalo/sist\u00eamico); testar ons_cut, que ainda n\u00e3o foi promovido, e a remo\u00e7\u00e3o de load7_SE para avaliar ganhos de generaliza\u00e7\u00e3o, al\u00e9m de min_samples_leaf=40 como ajuste robusto, sem perseguir apenas as \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "+ ons_cut",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0095,
+     "t": 2.09,
+     "gainRecent": 0.0085,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- load7_SE",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": -0.0041,
+     "t": -3.85,
+     "gainRecent": -0.0057,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=40",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0016,
+     "t": -1.02,
+     "gainRecent": -0.0014,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.5696,
+    "nextHour": 0.8427
+   },
+   "static": {
+    "dayAhead": 0.5531,
+    "nextHour": 0.8427
+   },
+   "seconds": 601.4
+  },
+  {
+   "week": "2026-08-10",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 bem abaixo da meta (0,68 nas \u00faltimas quatro semanas contra 0,55 alvo j\u00e1 superado, mas 0,65 nas oito, com lacuna de -0,13 no alvo mensal), e o erro se concentra em 06-11h e no p\u00e1tio fora de gargalo, onde regulariza\u00e7\u00e3o adaptativa sobre ev_last pode generalizar melhor; max_leaf_nodes=15 testa um modelo mais robusto, j\u00e1 que \u00e1rvores maiores n\u00e3o melhoraram nas mem\u00f3rias recentes.",
+   "tested": [
+    {
+     "change": "+ reg_ev_last",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0,
+     "t": 0.03,
+     "gainRecent": 0.0058,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0079,
+     "t": 1.98,
+     "gainRecent": 0.0083,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7222,
+    "nextHour": 0.8494
+   },
+   "static": {
+    "dayAhead": 0.7267,
+    "nextHour": 0.8494
+   },
+   "seconds": 511.6
+  },
+  {
+   "week": "2026-08-17",
+   "version": 5,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Day-ahead est\u00e1 0,19 abaixo da meta e o erro concentra-se em gargalo e nas faixas 06-11h e 12-17h; ons_cut_ratio \u00e9 um ajuste de corte da ONS que pode captar essas perdas de forma generaliz\u00e1vel, e l2=3.0 adiciona regulariza\u00e7\u00e3o robusta sem depender das \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "+ ons_cut_ratio",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0006,
+     "t": 0.12,
+     "gainRecent": 0.0032,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": -0.0013,
+     "t": -0.13,
+     "gainRecent": -0.0011,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7782,
+    "nextHour": 0.8505
+   },
+   "static": {
+    "dayAhead": 0.7458,
+    "nextHour": 0.8505
+   },
+   "seconds": 540.9
+  },
+  {
+   "week": "2026-08-24",
+   "version": 6,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campe\u00e3o est\u00e1 abaixo do alvo de dia seguinte (0,72 vs 0,55 de meta \u00e9 acima, mas o gap \u00e9 -0,18 em rela\u00e7\u00e3o ao alvo tratado) e os erros concentram-se em 06-11h e 12-17h e em p\u00e1tio fora de gargalo; as varia\u00e7\u00f5es de features de carga regional e evento recente s\u00e3o mudan\u00e7as robustas e j\u00e1 testadas sem ganho consistente, por isso proponho reavaliar apenas essas tr\u00eas, evitando max_iter=800, que j\u00e1 piorou fortemente a janela de 8 semanas.",
+   "tested": [
+    {
+     "change": "- load7_NE",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0034,
+     "t": 1.28,
+     "gainRecent": 0.0038,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- cloud",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0055,
+     "t": -1.64,
+     "gainRecent": -0.002,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- ev_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 4,
+     "gain": 0.0005,
+     "t": 0.04,
+     "gainRecent": 0.0026,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": true,
+   "undone": [
+    "+ devren_d1",
+    "+ evh_mean28",
+    "recent_threshold=True",
+    "+ devren_mean7"
+   ],
+   "outcome": {
+    "dayAhead": 0.6481,
+    "nextHour": 0.8509
+   },
+   "static": {
+    "dayAhead": 0.6481,
+    "nextHour": 0.8509
+   },
+   "seconds": 309.3
+  },
+  {
+   "week": "2026-08-31",
+   "version": 6,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Dayahead segue muito abaixo da meta (0,60 vs 0,55 em alvo de 0,55 com lacuna de -0,12 nas \u00faltimas semanas), com maior erro na faixa 06-11h e em gargalo; reg_ev_mean7 \u00e9 uma regulariza\u00e7\u00e3o de evento adaptativa, que tende a generalizar, e min_samples_leaf=200 adiciona robustez ao modelo sem apenas perseguir as semanas recentes. Evitei '- evd_mean28' apesar do ganho hist\u00f3rico de 0,0119, pois o teste de t=3,63 n\u00e3o passou e remover a feature pode piorar o segmento de sist\u00eamico.",
+   "tested": [
+    {
+     "change": "+ reg_ev_mean7",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0056,
+     "t": 0.96,
+     "gainRecent": 0.007,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0014,
+     "t": -0.75,
+     "gainRecent": -0.0018,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7347,
+    "nextHour": 0.8529
+   },
+   "static": {
+    "dayAhead": 0.7347,
+    "nextHour": 0.8529
+   },
+   "seconds": 241.1
+  },
+  {
+   "week": "2026-09-07",
+   "version": 6,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 0,084 abaixo da meta e o erro concentra-se em gargalo e p\u00e1tio fora de gargalo, com o hor\u00e1rio 06-11h muito fraco; por isso priorizo a adi\u00e7\u00e3o de devren_last, que \u00e9 uma feature de desvio recente sem reatribuir o restante do modelo. Como alternativas com ganho positivo na mem\u00f3ria, testo a remo\u00e7\u00e3o de rate_d2 e l2=0.0, esta \u00faltima j\u00e1 pr\u00f3xima de signific\u00e2ncia, sem repetir as mudan\u00e7as de max_iter que perderam na mem\u00f3ria.",
+   "tested": [
+    {
+     "change": "+ devren_last",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.0017,
+     "t": 0.7,
+     "gainRecent": 0.0019,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- rate_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0034,
+     "t": -1.59,
+     "gainRecent": -0.0009,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=0.0",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0089,
+     "t": 2.03,
+     "gainRecent": 0.0132,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.6832,
+    "nextHour": 0.8471
+   },
+   "static": {
+    "dayAhead": 0.6832,
+    "nextHour": 0.8471
+   },
+   "seconds": 290.9
+  },
+  {
+   "week": "2026-09-14",
+   "version": 6,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campe\u00e3o est\u00e1 abaixo da meta de dayAhead (0,6287 nas \u00faltimas quatro semanas contra 0,55 de meta, mas ainda com lacuna de -0,0787 na m\u00e9dia de oito semanas), e os erros concentram-se em 06-11h e em gargalo. Prop\u00f5e-se max_leaf_nodes=63, que ganhou t=1,53 em 2026-07-20 e pode capturar melhor padr\u00f5es de gargalo sem depender de semanas espec\u00edficas; e a remo\u00e7\u00e3o de evd_mean28, que aparece com ganho positivo na mem\u00f3ria, mas como o campo j\u00e1 est\u00e1 no campe\u00e3o, o teste de remo\u00e7\u00e3o fica como alternativa a avaliar contra o recipe de 2025.",
+   "tested": [
+    {
+     "change": "max_leaf_nodes=63",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0003,
+     "t": -0.41,
+     "gainRecent": 0.004,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "- evd_mean28",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": -0.0059,
+     "t": -5.27,
+     "gainRecent": -0.007,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7514,
+    "nextHour": 0.8343
+   },
+   "static": {
+    "dayAhead": 0.7514,
+    "nextHour": 0.8343
+   },
+   "seconds": 247.9
+  },
+  {
+   "week": "2026-09-21",
+   "version": 6,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Dayahead est\u00e1 0,08 abaixo da meta e o modelo perde sobretudo nas faixas 06-11h e 00-05h; o campe\u00e3o j\u00e1 usa max_iter=700, e max_iter=400 teve o melhor ganho recente (0,0089, t=3,58) al\u00e9m de ser ajuste robusto. Reg_evd_d2 \u00e9 a feature de regulariza\u00e7\u00e3o ainda n\u00e3o testada com ganho significativo em semanas recentes, mantendo o foco em ajustes que generalizam.",
+   "tested": [
+    {
+     "change": "max_iter=400",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.003,
+     "t": -1.3,
+     "gainRecent": -0.0039,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ reg_evd_d2",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0037,
+     "t": 1.87,
+     "gainRecent": 0.0044,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7515,
+    "nextHour": 0.8462
+   },
+   "static": {
+    "dayAhead": 0.7515,
+    "nextHour": 0.8462
+   },
+   "seconds": 204.9
+  },
+  {
+   "week": "2026-09-28",
+   "version": 6,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Gargalo slices carry most of the error and the day-ahead gap to target is 0.0376, so I prioritise the ons_cut feature, which has the best recent t-stat (2.09) among feature changes. min_samples_leaf=40 and max_iter=800 are robust, generalisable settings that could help the 06-11h and night slices without chasing recent weeks; I avoid train_days changes, which have repeatedly lost, and the load7_SE removal, which hurt.",
+   "tested": [
+    {
+     "change": "+ ons_cut",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0022,
+     "t": -0.25,
+     "gainRecent": 0.0028,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=40",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0048,
+     "t": -0.65,
+     "gainRecent": -0.0026,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "max_iter=800",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.0029,
+     "t": -1.55,
+     "gainRecent": -0.0019,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7051,
+    "nextHour": 0.8599
+   },
+   "static": {
+    "dayAhead": 0.7051,
+    "nextHour": 0.8599
+   },
+   "seconds": 260.5
+  },
+  {
+   "week": "2026-10-05",
+   "version": 6,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O campe\u00e3o segue abaixo da meta de dayAhead (0,7161 nas \u00faltimas oito semanas contra alvo de 0,55 est\u00e1 acima, mas a folga \u00e9 grande no horizonte nextHour com gap de -0,0317), e os erros concentram-se nas faixas 06-11h e na classe 'p\u00e1tio fora de gargalo'. max_leaf_nodes=15 testa um modelo mais robusto, que j\u00e1 ganhou sinal positivo em semanas anteriores, e + reg_ev_last adiciona uma regress\u00e3o de EV recente que pode generalizar melhor, evitando mudan\u00e7as que apenas perseguem as \u00faltimas semanas.",
+   "tested": [
+    {
+     "change": "max_leaf_nodes=15",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.004,
+     "t": -1.18,
+     "gainRecent": -0.0051,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ reg_ev_last",
+     "horizon": "dayAhead",
+     "weeksWon": 2,
+     "gain": -0.0049,
+     "t": -1.33,
+     "gainRecent": -0.0032,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7271,
+    "nextHour": 0.8349
+   },
+   "static": {
+    "dayAhead": 0.7271,
+    "nextHour": 0.8349
+   },
+   "seconds": 228.7
+  },
+  {
+   "week": "2026-10-12",
+   "version": 6,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Dayahead est\u00e1 0,20 abaixo da meta, com erro concentrado em gargalo e nas faixas 06-11h e 12-17h; ons_cut_ratio \u00e9 um sinal de corte adaptativo que pode ajudar nesses regimes sem depender s\u00f3 das semanas recentes. l2=3.0 \u00e9 uma regulariza\u00e7\u00e3o robusta a considerar, embora o hist\u00f3rico mostre ganho pequeno.",
+   "tested": [
+    {
+     "change": "+ ons_cut_ratio",
+     "horizon": "dayAhead",
+     "weeksWon": 7,
+     "gain": 0.0039,
+     "t": 1.24,
+     "gainRecent": -0.0009,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "l2=3.0",
+     "horizon": "dayAhead",
+     "weeksWon": 5,
+     "gain": 0.003,
+     "t": 1.4,
+     "gainRecent": 0.0017,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7729,
+    "nextHour": 0.8816
+   },
+   "static": {
+    "dayAhead": 0.7729,
+    "nextHour": 0.8816
+   },
+   "seconds": 226.5
+  },
+  {
+   "week": "2026-10-19",
+   "version": 7,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "Dayahead est\u00e1 0,175 abaixo da meta e o erro concentra-se em 06-11h e no regime de gargalo; treinar com 365 dias usa mais hist\u00f3rico e tende a generalizar melhor, e a nuvem pode ajudar nas horas de rampa solar. Evitei repetir ajustes de hiperpar\u00e2metros j\u00e1 testados sem ganho.",
+   "tested": [
+    {
+     "change": "train_days=365",
+     "horizon": "dayAhead",
+     "weeksWon": 8,
+     "gain": 0.0191,
+     "t": 3.25,
+     "gainRecent": 0.0227,
+     "gainOtherHorizon": 0.0,
+     "accepted": true,
+     "verdict": "aprovado"
+    },
+    {
+     "change": "- cloud",
+     "horizon": "dayAhead",
+     "weeksWon": 6,
+     "gain": 0.0074,
+     "t": 2.67,
+     "gainRecent": 0.0127,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": "train_days=365",
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.7731,
+    "nextHour": 0.8411
+   },
+   "static": {
+    "dayAhead": 0.7769,
+    "nextHour": 0.8411
+   },
+   "seconds": 283.6
+  },
+  {
+   "week": "2026-10-26",
+   "version": 7,
+   "architect": "Claude Haiku 5.5",
+   "rationale": "O dayAhead est\u00e1 0,19 abaixo da meta, com 74% dos erros em gargalo e maior erro nas faixas 06-11h e 12-17h; train_days=180 \u00e9 um ajuste adaptativo que pode generalizar melhor. Reg_ev_mean7 e min_samples_leaf=200 s\u00e3o mudan\u00e7as de robustez com ganhos modestos j\u00e1 observados na mem\u00f3ria, mantendo o campe\u00e3o de 2025 como refer\u00eancia.",
+   "tested": [
+    {
+     "change": "train_days=180",
+     "horizon": "dayAhead",
+     "weeksWon": 0,
+     "gain": -0.0735,
+     "t": -5.08,
+     "gainRecent": -0.0767,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "+ reg_ev_mean7",
+     "horizon": "dayAhead",
+     "weeksWon": 1,
+     "gain": -0.0091,
+     "t": -3.37,
+     "gainRecent": -0.0125,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "horizon": "dayAhead",
+     "weeksWon": 3,
+     "gain": -0.005,
+     "t": -1.82,
+     "gainRecent": -0.0085,
+     "gainOtherHorizon": 0.0,
+     "accepted": false,
+     "verdict": "n\u00e3o melhorou o suficiente"
+    }
+   ],
+   "promoted": null,
+   "rollback": false,
+   "undone": [],
+   "outcome": {
+    "dayAhead": 0.5526,
+    "nextHour": 0.7934
+   },
+   "static": {
+    "dayAhead": 0.5815,
+    "nextHour": 0.7934
+   },
+   "seconds": 324.1
+  }
+ ]
+}

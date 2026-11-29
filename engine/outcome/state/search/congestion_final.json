@@ -1,0 +1,144 @@
+{
+ "engine": "congestion",
+ "startVersion": 4,
+ "start": {
+  "config": {
+   "features": [
+    "hour",
+    "dow",
+    "month",
+    "holiday",
+    "wind",
+    "wind_cube",
+    "rad",
+    "cloud",
+    "cf7",
+    "cap",
+    "pot_fc",
+    "pot_ratio",
+    "ev_d1",
+    "ev_last",
+    "rate_d1",
+    "rate_last",
+    "ev_d2",
+    "ev_mean7",
+    "rate_d2",
+    "rate_mean7",
+    "evd_d2",
+    "evd_mean7",
+    "evd_mean28",
+    "load7_NE",
+    "load7_SE",
+    "load_fc_region",
+    "prog_ren_region",
+    "gap_region",
+    "kind_code",
+    "pool_code",
+    "cmo_region",
+    "inflex_region",
+    "netx_last",
+    "netx_d1",
+    "netx_d2",
+    "netx_mean7"
+   ],
+   "learning_rate": 0.04,
+   "max_iter": 700,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 100,
+   "l2": 1.0
+  },
+  "months": [
+   0.483,
+   0.5732,
+   0.6142
+  ],
+  "mean": 0.5568
+ },
+ "candidates": [
+  {
+   "change": "max_iter=400",
+   "mean": 0.5707,
+   "monthsWon": 3
+  },
+  {
+   "change": "max_leaf_nodes=15",
+   "mean": 0.5624,
+   "monthsWon": 2
+  },
+  {
+   "change": "max_iter=400+leaves=15",
+   "mean": 0.5589,
+   "monthsWon": 2
+  }
+ ],
+ "best": {
+  "change": "max_iter=400",
+  "config": {
+   "features": [
+    "hour",
+    "dow",
+    "month",
+    "holiday",
+    "wind",
+    "wind_cube",
+    "rad",
+    "cloud",
+    "cf7",
+    "cap",
+    "pot_fc",
+    "pot_ratio",
+    "ev_d1",
+    "ev_last",
+    "rate_d1",
+    "rate_last",
+    "ev_d2",
+    "ev_mean7",
+    "rate_d2",
+    "rate_mean7",
+    "evd_d2",
+    "evd_mean7",
+    "evd_mean28",
+    "load7_NE",
+    "load7_SE",
+    "load_fc_region",
+    "prog_ren_region",
+    "gap_region",
+    "kind_code",
+    "pool_code",
+    "cmo_region",
+    "inflex_region",
+    "netx_last",
+    "netx_d1",
+    "netx_d2",
+    "netx_mean7"
+   ],
+   "learning_rate": 0.04,
+   "max_iter": 400,
+   "max_leaf_nodes": 31,
+   "min_samples_leaf": 100,
+   "l2": 1.0
+  },
+  "months": [
+   0.49726585223967423,
+   0.5811986763083711,
+   0.6335789065529275
+  ],
+  "mean": 0.5707,
+  "exam": {
+   "accuracy": 0.46411483253588515,
+   "operationalAccuracy": 0.7734476971844118,
+   "energyAccuracy": 0.07688501882419552,
+   "operationalEnergyAccuracy": 0.5361160169301682,
+   "mappedAccuracy": 0.5757257782441413
+  }
+ },
+ "examStart": {
+  "accuracy": 0.49461420092327985,
+  "operationalAccuracy": 0.7734476971844118,
+  "energyAccuracy": 0.05874669550683442,
+  "operationalEnergyAccuracy": 0.5343136214838773,
+  "mappedAccuracy": 0.5970245795601552
+ },
+ "refused": "piorou na prova final (nov\u2013dez 2025)",
+ "seconds": 1569
+}

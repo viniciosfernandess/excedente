@@ -1,0 +1,365 @@
+{
+ "engine": "generation",
+ "startVersion": 2,
+ "searchMonths": [
+  "2025-05",
+  "2025-06",
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10"
+ ],
+ "exam": "2025-11..2026-01",
+ "start": {
+  "config": {
+   "features": [
+    "hour",
+    "month",
+    "doy_sin",
+    "doy_cos",
+    "wind_ms",
+    "wind_u",
+    "wind_v",
+    "wind_cube",
+    "radiation",
+    "temperature",
+    "cloud",
+    "is_wind",
+    "cf_d2",
+    "cf_mean7",
+    "region_code",
+    "id_code",
+    "ons_cf"
+   ],
+   "learning_rate": 0.1,
+   "max_iter": 250,
+   "max_leaf_nodes": 63
+  },
+  "months": [
+   0.735596173339295,
+   0.7644551053547283,
+   0.7741174480870057,
+   0.8012544546645359,
+   0.8241602336257178,
+   0.8236488074417023
+  ],
+  "mean": 0.7872,
+  "exam": {
+   "accuracy": 0.7160184206773275
+  }
+ },
+ "best": {
+  "config": {
+   "features": [
+    "hour",
+    "month",
+    "wind_ms",
+    "wind_u",
+    "wind_v",
+    "wind_cube",
+    "radiation",
+    "temperature",
+    "cloud",
+    "is_wind",
+    "cf_d2",
+    "cf_mean7",
+    "region_code",
+    "id_code",
+    "ons_cf"
+   ],
+   "learning_rate": 0.1,
+   "max_iter": 250,
+   "max_leaf_nodes": 63
+  },
+  "months": [
+   0.7662512950252465,
+   0.778338622648537,
+   0.7863851538108875,
+   0.8079106823433444,
+   0.8346221397458476,
+   0.8268150807431042
+  ],
+  "mean": 0.8001,
+  "exam": {
+   "accuracy": 0.7251499780127251
+  }
+ },
+ "history": [
+  {
+   "round": 1,
+   "tried": [
+    {
+     "change": "+ region_wind_fc",
+     "score": 0.7889,
+     "gain": 0.0017
+    },
+    {
+     "change": "+ region_radiation_fc",
+     "score": 0.7855,
+     "gain": -0.0017
+    },
+    {
+     "change": "+ wind_dir",
+     "score": 0.7871,
+     "gain": -0.0001
+    },
+    {
+     "change": "+ dow",
+     "score": 0.7872,
+     "gain": 0.0
+    },
+    {
+     "change": "+ weekend",
+     "score": 0.7859,
+     "gain": -0.0013
+    },
+    {
+     "change": "- wind_u",
+     "score": 0.7848,
+     "gain": -0.0024
+    },
+    {
+     "change": "- wind_v",
+     "score": 0.787,
+     "gain": -0.0002
+    },
+    {
+     "change": "- temperature",
+     "score": 0.7854,
+     "gain": -0.0018
+    },
+    {
+     "change": "- cloud",
+     "score": 0.7841,
+     "gain": -0.0031
+    },
+    {
+     "change": "- doy_sin",
+     "score": 0.7928,
+     "gain": 0.0056
+    },
+    {
+     "change": "- doy_cos",
+     "score": 0.7856,
+     "gain": -0.0016
+    },
+    {
+     "change": "- month",
+     "score": 0.7873,
+     "gain": 0.0001
+    },
+    {
+     "change": "- cf_d2",
+     "score": 0.7866,
+     "gain": -0.0006
+    },
+    {
+     "change": "max_iter=400",
+     "score": 0.7845,
+     "gain": -0.0027
+    },
+    {
+     "change": "max_iter=800",
+     "score": 0.78,
+     "gain": -0.0072
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "score": 0.7886,
+     "gain": 0.0014
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "score": 0.7861,
+     "gain": -0.0011
+    },
+    {
+     "change": "l2=3.0",
+     "score": 0.7846,
+     "gain": -0.0026
+    }
+   ],
+   "kept": "- doy_sin"
+  },
+  {
+   "round": 2,
+   "tried": [
+    {
+     "change": "+ region_wind_fc",
+     "score": 0.7931,
+     "gain": 0.0003
+    },
+    {
+     "change": "+ region_radiation_fc",
+     "score": 0.7915,
+     "gain": -0.0013
+    },
+    {
+     "change": "+ wind_dir",
+     "score": 0.7918,
+     "gain": -0.001
+    },
+    {
+     "change": "+ dow",
+     "score": 0.7928,
+     "gain": 0.0
+    },
+    {
+     "change": "+ weekend",
+     "score": 0.7932,
+     "gain": 0.0004
+    },
+    {
+     "change": "- wind_u",
+     "score": 0.7919,
+     "gain": -0.0009
+    },
+    {
+     "change": "- wind_v",
+     "score": 0.7918,
+     "gain": -0.001
+    },
+    {
+     "change": "- temperature",
+     "score": 0.7906,
+     "gain": -0.0022
+    },
+    {
+     "change": "- cloud",
+     "score": 0.7885,
+     "gain": -0.0043
+    },
+    {
+     "change": "- doy_cos",
+     "score": 0.8001,
+     "gain": 0.0073
+    },
+    {
+     "change": "- month",
+     "score": 0.7917,
+     "gain": -0.0011
+    },
+    {
+     "change": "- cf_d2",
+     "score": 0.7918,
+     "gain": -0.001
+    },
+    {
+     "change": "max_iter=400",
+     "score": 0.7906,
+     "gain": -0.0022
+    },
+    {
+     "change": "max_iter=800",
+     "score": 0.7871,
+     "gain": -0.0057
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "score": 0.7928,
+     "gain": -0.0
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "score": 0.7912,
+     "gain": -0.0016
+    },
+    {
+     "change": "l2=3.0",
+     "score": 0.7908,
+     "gain": -0.002
+    }
+   ],
+   "kept": "- doy_cos"
+  },
+  {
+   "round": 3,
+   "tried": [
+    {
+     "change": "+ region_wind_fc",
+     "score": 0.7998,
+     "gain": -0.0003
+    },
+    {
+     "change": "+ region_radiation_fc",
+     "score": 0.8003,
+     "gain": 0.0002
+    },
+    {
+     "change": "+ wind_dir",
+     "score": 0.8004,
+     "gain": 0.0003
+    },
+    {
+     "change": "+ dow",
+     "score": 0.7992,
+     "gain": -0.0009
+    },
+    {
+     "change": "+ weekend",
+     "score": 0.8,
+     "gain": -0.0001
+    },
+    {
+     "change": "- wind_u",
+     "score": 0.7998,
+     "gain": -0.0003
+    },
+    {
+     "change": "- wind_v",
+     "score": 0.8,
+     "gain": -0.0001
+    },
+    {
+     "change": "- temperature",
+     "score": 0.8001,
+     "gain": -0.0
+    },
+    {
+     "change": "- cloud",
+     "score": 0.7991,
+     "gain": -0.001
+    },
+    {
+     "change": "- month",
+     "score": 0.7994,
+     "gain": -0.0007
+    },
+    {
+     "change": "- cf_d2",
+     "score": 0.7993,
+     "gain": -0.0008
+    },
+    {
+     "change": "max_iter=400",
+     "score": 0.7993,
+     "gain": -0.0008
+    },
+    {
+     "change": "max_iter=800",
+     "score": 0.7984,
+     "gain": -0.0017
+    },
+    {
+     "change": "max_leaf_nodes=15",
+     "score": 0.7982,
+     "gain": -0.0019
+    },
+    {
+     "change": "min_samples_leaf=200",
+     "score": 0.8002,
+     "gain": 0.0001
+    },
+    {
+     "change": "l2=3.0",
+     "score": 0.8001,
+     "gain": 0.0
+    }
+   ],
+   "kept": null
+  }
+ ],
+ "recipesTried": 52,
+ "promoted": 3,
+ "seconds": 1331
+}

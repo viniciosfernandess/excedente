@@ -1,0 +1,94 @@
+{
+ "engine": "generation",
+ "startVersion": 3,
+ "start": {
+  "config": {
+   "features": [
+    "hour",
+    "month",
+    "wind_ms",
+    "wind_u",
+    "wind_v",
+    "wind_cube",
+    "radiation",
+    "temperature",
+    "cloud",
+    "is_wind",
+    "cf_d2",
+    "cf_mean7",
+    "region_code",
+    "id_code",
+    "ons_cf"
+   ],
+   "learning_rate": 0.1,
+   "max_iter": 250,
+   "max_leaf_nodes": 63
+  },
+  "months": [
+   0.7663,
+   0.7783,
+   0.7864,
+   0.8079,
+   0.8346,
+   0.8268
+  ],
+  "mean": 0.8001
+ },
+ "candidates": [
+  {
+   "change": "+cf_last+cf_d1",
+   "mean": 0.8057,
+   "monthsWon": 6
+  },
+  {
+   "change": "+cf_last+cf_d1+abs",
+   "mean": 0.8096,
+   "monthsWon": 6
+  }
+ ],
+ "best": {
+  "change": "+cf_last+cf_d1+abs",
+  "config": {
+   "features": [
+    "hour",
+    "month",
+    "wind_ms",
+    "wind_u",
+    "wind_v",
+    "wind_cube",
+    "radiation",
+    "temperature",
+    "cloud",
+    "is_wind",
+    "cf_d2",
+    "cf_mean7",
+    "region_code",
+    "id_code",
+    "ons_cf",
+    "cf_last",
+    "cf_d1"
+   ],
+   "learning_rate": 0.1,
+   "max_iter": 250,
+   "max_leaf_nodes": 63,
+   "loss": "absolute_error"
+  },
+  "months": [
+   0.7749011111374833,
+   0.7872196801769162,
+   0.795758522149548,
+   0.8191635912333527,
+   0.843437092838998,
+   0.8370771636037411
+  ],
+  "mean": 0.8096,
+  "exam": {
+   "accuracy": 0.7344320297500923
+  }
+ },
+ "examStart": {
+  "accuracy": 0.7251499780127251
+ },
+ "promoted": 4,
+ "seconds": 121
+}
