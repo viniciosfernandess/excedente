@@ -75,3 +75,17 @@ button {
 .splash--error {
   color: var(--pink);
 }
+
+/* iPhone Safari: no text inflation on rotation, and no zoom when a field gets focus (it zooms below 16px). */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (max-width: 900px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
