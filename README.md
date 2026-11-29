@@ -71,6 +71,12 @@ read on the server only (`ANTHROPIC_API_KEY`); live runs keep their own ledger (
 and budget (`LIVE_BUDGET_USD`, default US$ 2.00; past it the heuristic architect takes over); one run at a time, a
 short queue, one new run per address a minute. Python dependencies: `requirements.txt`.
 
+Deploy (Railway): the `Dockerfile` builds the site and the Python server. The real data the live runs read (~680 MB
+packed) is not in git: `scripts/pack_live_data.sh` packs it, it is uploaded as the asset of the `live-data-v1` GitHub
+release, and the image downloads it at build time. Set `ANTHROPIC_API_KEY` (and optionally `LIVE_BUDGET_USD`) on the
+service; app sleeping keeps it off when nobody is using it. The ledger lives in the container, so each deploy starts a
+fresh live budget.
+
 ## Market: prices, consumer agents and the bottleneck side
 
 - Prices (`engine/market/prices.py`, R$/MWh, energy only): normal contract 230, firm surplus 100, extra and reinforcement

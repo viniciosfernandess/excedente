@@ -1,0 +1,12 @@
+.env*
+.venv
+node_modules
+dist
+data
+analysis
+docs
+tests
+.claude
+**/__pycache__
+*.pyc
+tsconfig.tsbuildinfo
