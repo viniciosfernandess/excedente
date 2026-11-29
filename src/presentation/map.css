@@ -2084,3 +2084,196 @@
   font-size: 10.5px;
   color: var(--muted);
 }
+
+/* ---------- Phones: the map stays on top, the panels scroll below it ---------- */
+
+@media (max-width: 900px) {
+  .topbar {
+    position: fixed;
+    gap: 8px;
+    padding: 10px 12px;
+    background: linear-gradient(180deg, rgba(8, 29, 61, 0.95), rgba(8, 29, 61, 0.55) 75%, rgba(8, 29, 61, 0));
+  }
+
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand strong {
+    font-size: 14px;
+    letter-spacing: 0.22em;
+  }
+
+  .brand div span {
+    display: none;
+  }
+
+  .brand__mark {
+    width: 24px;
+    height: 24px;
+    flex: none;
+  }
+
+  .topbar__actions {
+    gap: 6px;
+  }
+
+  .btn {
+    gap: 6px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+
+  .btn__label,
+  .stage-menu__title {
+    display: none;
+  }
+
+  .stage-menu__list {
+    position: fixed;
+    top: 56px;
+    left: 12px;
+    right: 12px;
+    min-width: 0;
+  }
+
+  .presenter__now {
+    min-width: 0;
+    max-width: 120px;
+  }
+
+  .presenter__now strong {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .stage:not(.stage--software) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 58vh 10px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .stage:not(.stage--software) > .scene {
+    position: fixed !important;
+    inset: 0 0 auto !important;
+    height: 62vh !important;
+  }
+
+  .stage:not(.stage--software) > .scanlines {
+    position: fixed;
+  }
+
+  .stage:not(.stage--software) .panel,
+  .stage:not(.stage--software) .hud,
+  .stage:not(.stage--software) .hero,
+  .stage:not(.stage--software) .facts-row {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: auto;
+    max-width: none;
+    transform: none;
+    animation: none;
+  }
+
+  .stage:not(.stage--software) .panel {
+    overflow: visible;
+    background: var(--panel-strong);
+  }
+
+  .stage:not(.stage--software) .panel__body {
+    overflow: visible;
+  }
+
+  .detail {
+    order: -2;
+    scroll-margin-top: 64px;
+  }
+
+  .stage:not(.stage--software) .hud:not(.hud--panorama) {
+    order: -1;
+  }
+
+  .hero {
+    padding: 0 6px;
+  }
+
+  .hero__kicker {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .hero__value {
+    font-size: 44px;
+  }
+
+  .hero__text {
+    font-size: 14px;
+  }
+
+  .facts-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hud,
+  .hud--panorama {
+    padding: 10px 12px;
+    background: var(--panel-strong);
+  }
+
+  .hud__stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+  }
+
+  .hud__stat strong {
+    font-size: 19px;
+  }
+
+  .ramp {
+    width: 110px;
+  }
+
+  .hud__help,
+  .hover-card {
+    display: none;
+  }
+
+  .hud__caption {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .hud__caption strong {
+    flex: 1 0 100%;
+  }
+
+  .guide-start {
+    margin: 4px 0 2px;
+  }
+
+  .guide__callout {
+    top: auto !important;
+    right: 10px;
+    bottom: 12px;
+    left: 10px !important;
+    width: auto;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+
+  .guide__arrow {
+    display: none;
+  }
+
+  [data-guide] {
+    scroll-margin-top: 64px;
+  }
+}

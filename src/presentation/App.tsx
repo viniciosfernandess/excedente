@@ -25,7 +25,7 @@ import { Software } from "../software/Software";
 
 const OVERVIEW: Omit<CameraShot, "key"> = { position: [3, 36, 30], target: [2, 0, -1], duration: 3.2 };
 /** Stage 02 looks at the whole country almost from above, so no state hides behind the panels. */
-const PANORAMA: Omit<CameraShot, "key"> = { position: [0.5, 92, 12.5], target: [0.5, 0, -4.3], duration: 2.4 };
+const PANORAMA: Omit<CameraShot, "key"> = { position: [0.5, 92, 12.5], target: [0.5, 0, -4.3], duration: 2.4, framedAspect: 0.75 };
 
 /** Stage 03 freezes the software on 12/ago 21:00: the Açu III / Jaguaruana II line is holding back the wind and
  * tomorrow's day-ahead plan (out at 20:00) is already published. */

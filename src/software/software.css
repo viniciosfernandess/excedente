@@ -1682,3 +1682,160 @@
 .sw-strip .sw-kpi:first-child {
   border-left: none;
 }
+
+/* ================================================================ phones: one column, the rail becomes a bottom tab bar */
+
+@media (max-width: 900px) {
+  .stage--software .topbar {
+    padding: 8px 12px;
+  }
+
+  .sw-app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "status" "main" "rail";
+  }
+
+  .sw-rail {
+    flex-direction: row;
+    gap: 2px;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-soft);
+    border-right: 0;
+  }
+
+  .sw-rail button,
+  .sw-rail a {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 2px;
+    font-size: 10px;
+  }
+
+  .sw-rail span {
+    font-size: 16px;
+  }
+
+  .sw-rail__client {
+    margin-top: 0;
+  }
+
+  .sw-badge {
+    right: 2px;
+  }
+
+  .sw-status {
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .sw-main {
+    padding: 10px;
+  }
+
+  .sw-main:has(> .sw-central) {
+    overflow: auto;
+  }
+
+  .sw-central {
+    height: auto;
+  }
+
+  .sw-central__head {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+
+  .sw-central__title {
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+
+  .sw-central__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sw-models {
+    flex-wrap: wrap;
+  }
+
+  .sw-now {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 10px;
+  }
+
+  .sw-now > span {
+    flex-wrap: wrap;
+    margin-right: 0;
+    padding: 6px 0;
+    border-right: 0;
+    white-space: normal;
+  }
+
+  .sw-central__feed {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .sw-central__feedbody {
+    overflow: visible;
+  }
+
+  .sw-central__main .sw-strip,
+  .sw-acc,
+  .sw-ledger,
+  .sw-ledger--minor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sw-park__grid,
+  .sw-results__grid,
+  .sw-engines,
+  .sw-agents,
+  .sw-parks-now {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sw-fc:not(.sw-fc--compact) .sw-fc__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name score" "other other" "spark spark";
+  }
+
+  .sw-card__head {
+    flex-wrap: wrap;
+  }
+
+  .sw-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sw-market__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sw-offers li {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    white-space: nowrap;
+  }
+
+  .sw-gantt__row,
+  .sw-gantt__axis {
+    grid-template-columns: 96px 1fr;
+  }
+
+  .sw-card__body,
+  .sw-panel {
+    overflow-x: auto;
+  }
+
+  .sw-why {
+    min-width: 0;
+  }
+
+  .sw-toolbar select {
+    width: 100%;
+  }
+}

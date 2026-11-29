@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import { dateTime, decimal, energy, hours, integer, money, MONTHS, percent, power } from "../../shared/format";
 import { ALL_MONTHS, plantMetrics } from "../lib/filters";
 import { REGION_LABEL, SOURCE_COLOR, SOURCE_LABEL } from "../lib/palette";
@@ -40,8 +40,14 @@ function Shell({ tag, color, title, subtitle, onClose, children }: {
   onClose: () => void;
   children: ReactNode;
 }) {
+  const ref = useRef<HTMLElement>(null);
+  // On a phone the panels are stacked under the map: bring the chosen plant's detail into view.
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 900px)").matches) ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [title]);
+
   return (
-    <aside className="panel panel--right detail" style={{ "--accent": color } as CSSProperties}>
+    <aside ref={ref} className="panel panel--right detail" style={{ "--accent": color } as CSSProperties}>
       <div className="detail__header">
         <span className="tag">{tag}</span>
         <button className="icon-btn" aria-label="Fechar" onClick={onClose}>

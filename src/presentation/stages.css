@@ -810,3 +810,172 @@
   font-family: var(--mono);
   color: var(--ok);
 }
+
+/* ---------------------------------------------------------------- phones: stages 04-06 */
+
+@media (max-width: 900px) {
+  /* 04/05: the story stacks in one column under the top bar */
+  .pz {
+    inset: 51px 0 0;
+  }
+
+  .pz-page {
+    gap: 14px;
+    padding: 14px 12px 24px;
+  }
+
+  .pz-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .pz-head h1 {
+    font-size: 26px;
+  }
+
+  .pz-head p {
+    font-size: 14px;
+  }
+
+  .pz-period {
+    justify-content: flex-start;
+    max-width: none;
+  }
+
+  .pz-results,
+  .pz-foot,
+  .pz-how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pz-colhead,
+  .pz-flow {
+    grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .pz-flow__real,
+  .pz-flow__soft {
+    padding: 8px 10px;
+  }
+
+  .pz-flow b {
+    font-size: 18px;
+  }
+
+  .pz-flow--money .pz-flow__soft b {
+    font-size: 20px;
+  }
+
+  .pz-flow__arrow em {
+    font-size: 10px;
+  }
+
+  .pz-value strong {
+    font-size: 34px;
+  }
+
+  .pz-months {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .pz-link {
+    height: 34px;
+  }
+
+  .pz-link i {
+    display: none;
+  }
+
+  .pz-link em {
+    top: 0;
+  }
+
+  .pz-link em::before {
+    content: "↓ ";
+    color: var(--cyan);
+  }
+
+  /* 06: the player sits above the software's bottom tab bar */
+  .pl {
+    left: 6px;
+    right: 6px;
+    bottom: 74px;
+    width: auto;
+    transform: none;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .pl__controls {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+
+  .pl__play {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pl__clock {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pl__clock b {
+    font-size: 14px;
+  }
+
+  .pl__clock small {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .pl__scrub {
+    order: 5;
+    flex: 1 0 100%;
+  }
+
+  .pl__live {
+    order: 6;
+    padding: 6px 10px;
+  }
+
+  .pl__speed {
+    order: 7;
+    margin-left: auto;
+  }
+
+  .pl__presets {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .pl__presets button {
+    flex: none;
+  }
+
+  .stage--software:has(.pl) .sw-main,
+  .stage--software:has(.pl) .sw-central__main,
+  .stage--software:has(.pl) .sw-central__feedbody {
+    padding-bottom: 0;
+  }
+
+  .stage--software:has(.pl) .sw-main {
+    padding-bottom: 200px;
+  }
+
+  .pl-outcome,
+  .pl-job {
+    top: 120px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-height: calc(100vh - 340px);
+    overflow: auto;
+  }
+}

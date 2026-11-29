@@ -91,8 +91,13 @@ export function Guide({ beats, step, onStep, onClose }: Props) {
   const [calloutHeight, setCalloutHeight] = useState(180);
 
   useEffect(() => {
-    if (beat.target.kind !== "dom") return;
-    document.querySelector(beat.target.selector)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    // On a phone the panels are stacked under the map and the callout sits at the bottom of the screen.
+    const phone = window.matchMedia("(max-width: 900px)").matches;
+    if (beat.target.kind !== "dom") {
+      if (phone) document.querySelector(".stage")?.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    document.querySelector(beat.target.selector)?.scrollIntoView({ block: phone ? "start" : "center", behavior: "smooth" });
   }, [beat]);
 
   // Targets move (smooth scroll, camera, resize): track them every frame.
