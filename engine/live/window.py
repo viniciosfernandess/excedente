@@ -12,6 +12,9 @@ For a preset window (whole days) it does what the software does every day, with 
 The output has the shape of the software's hour rows and offers, so the stage 06 player plays it as it plays the
 recorded replay.
 
+Switched off on the deployed server (engine/live/server.py, LIVE_RUNS): retraining the four models here peaks at about
+10.6 GB and the Railway Hobby plan gives 8 GB. Nothing below was changed for that; it runs as is with LIVE_RUNS=1.
+
 Inputs between models (the generation and load forecasts inside the congestion and surplus frames) come from the
 published day-ahead forecasts of the replay, which the same recipes produced; the market uses the fresh forecasts.
 """

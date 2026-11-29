@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { energy, percent, power, pricePerMwh } from "../../lib/format";
-import { useParkSeries } from "../../solution/data";
-import { OFFER_COLOR, OFFER_LABEL, REGION_NAME } from "../../solution/labels";
+import { energy, percent, power, pricePerMwh } from "../../shared/format";
+import { useParkSeries } from "../data/load";
+import { OFFER_COLOR, OFFER_LABEL, REGION_NAME } from "../data/labels";
 import { ParkTimeline, PeriodBars, type TimelinePoint } from "../charts";
 import type { SoftwareContext } from "../context";
 import { DAY_AHEAD_ISSUE_HOUR, firstDayOf, liveUpdate, periodName } from "../ops";

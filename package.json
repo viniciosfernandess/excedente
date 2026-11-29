@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "preview": "vite preview",
-    "data": ".venv/bin/python analysis/export_web_data.py",
+    "data": ".venv/bin/python scripts/export_map_data.py",
     "engine": ".venv/bin/python -m engine.run_all",
     "test:engine": ".venv/bin/python -m unittest discover -s tests -v"
   },

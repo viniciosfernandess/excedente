@@ -24,6 +24,4 @@ DAY_AHEAD_ISSUE_HOUR = 20
 # ONS publishes measured generation with a lag; intraday updates may use data up to this many hours old.
 INTRADAY_LAG_HOURS = 1
 
-SUBSYSTEMS = ("N", "NE", "SE", "S")
-
 SEED = 2026

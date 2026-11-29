@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { energy, money, percent, power } from "../lib/format";
-import { REGION_NAME } from "../solution/labels";
-import type { ForecastSummary } from "../solution/types";
+import { energy, money, percent, power } from "../shared/format";
+import { REGION_NAME } from "./data/labels";
+import type { ForecastSummary } from "./data/types";
 import { AccuracySpark } from "./charts";
 import { ENGINE_ORDER, REGION_ORDER, type SoftwareContext } from "./context";
 import { FEED_META, type FeedItem, STATE_META, STATE_ORDER, type ParkState } from "./model";
@@ -316,7 +316,7 @@ export function liveScore(ctx: SoftwareContext, name: (typeof ENGINE_ORDER)[numb
 }
 
 /** Day-ahead score of a forecast over the months already closed at the snapshot (the running month is scored when it ends). */
-export function closedScore(engine: ForecastSummary, month: string) {
+function closedScore(engine: ForecastSummary, month: string) {
   const months = engine.monthly.filter((m) => m.month < month);
   const values = months.map((m) => Number(m.accuracy)).filter((v) => Number.isFinite(v));
   const mean = (key: string) => {

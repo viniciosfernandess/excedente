@@ -1,5 +1,5 @@
-import type { HourRow, LiveFile, LiveMonthFile, Offer, ParksFile, ParksMonthFile, SolutionData, UrgentEvent, WeeklyFile } from "../solution/types";
-import type { Conjunto } from "../types";
+import type { HourRow, LiveFile, LiveMonthFile, Offer, ParksFile, ParksMonthFile, SolutionData, UrgentEvent, WeeklyFile } from "./data/types";
+import type { Conjunto } from "../shared/ons";
 import type { FeedItem, ParkAdvice, ParkNow, ParkState } from "./model";
 import type { Period } from "./ops";
 

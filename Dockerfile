@@ -1,4 +1,4 @@
-# The deployed EXCEDENTE: the built site plus the live runs of stage 06 (engine/live/server.py).
+# The deployed EXCEDENTE: the built site plus the live-run server of stage 06 (engine/live/server.py; runs need LIVE_RUNS=1).
 # The real data the live runs train on (ONS, weather and the derived tables, ~1 GB) is not in git; it is
 # fetched at build time from the repository's GitHub release (DATA_URL), packed by scripts/pack_live_data.sh.
 

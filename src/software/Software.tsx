@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { dateOf, monthOf, useLive, useMonthFile, useParks, useWeekly } from "../solution/data";
-import { poolLabel as labelPool } from "../solution/labels";
-import type { HoursFile, LiveMonthFile, LiveRun, Offer, ParksMonthFile, SolutionData } from "../solution/types";
-import type { Conjunto } from "../types";
+import { dateOf, monthOf, useLive, useMonthFile, useParks, useWeekly } from "./data/load";
+import { poolLabel as labelPool } from "./data/labels";
+import { useBroadcastReplay } from "./data/replay";
+import type { HoursFile, LiveMonthFile, LiveRun, Offer, ParksMonthFile, SolutionData } from "./data/types";
+import type { Conjunto } from "../shared/ons";
 import { buildFeed, countStates, hourIndex, indexParksMonth, parkAdvice, parkStatuses } from "./model";
 import { Central } from "./screens/Central";
 import { Forecasts } from "./screens/Forecasts";
@@ -82,6 +83,7 @@ export function Software({ data, conjuntos, t, homeSignal, replay = false, liveR
   const month = monthOf(start, t);
   const recordedHours = useMonthFile<HoursFile>("hours", month);
   const recordedOffers = useMonthFile<Offer[]>("offers", month);
+  useBroadcastReplay(t);
   const hours = useMemo(() => overlayHours(recordedHours, liveRun), [recordedHours, liveRun]);
   const offers = useMemo(() => overlayOffers(recordedOffers, liveRun), [recordedOffers, liveRun]);
   const parksMonth = useMonthFile<ParksMonthFile>("parks", month);

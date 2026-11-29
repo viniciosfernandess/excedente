@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
-import { energy, money, percent, power } from "../../lib/format";
-import { REGION_NAME } from "../../solution/labels";
+import { energy, money, percent, power } from "../../shared/format";
+import { REGION_NAME } from "../data/labels";
 import { HorizonChart, HorizonLegend } from "../charts";
 import { ENGINE_ORDER, type SoftwareContext } from "../context";
 import { bySeverity, type ParkState } from "../model";

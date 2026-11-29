@@ -2,9 +2,9 @@
  * Pure logic of the ONS control software: per-park status at an hour and the decisions feed.
  * Everything is derived from the replay files; nothing here touches React.
  */
-import type { Conjunto } from "../types";
-import { energy, percent, power } from "../lib/format";
-import type { HourRow, Offer, OfferKind, ParksFile, ParksMonthFile, PoolRow, UrgentEvent } from "../solution/types";
+import type { Conjunto } from "../shared/ons";
+import { energy, percent, power } from "../shared/format";
+import type { HourRow, Offer, OfferKind, ParksFile, ParksMonthFile, PoolRow, UrgentEvent } from "./data/types";
 
 export type ParkState = "locked" | "reduce" | "selling" | "forecast" | "normal";
 
@@ -51,7 +51,7 @@ export function indexParksMonth(file: ParksMonthFile | null): Map<number, ParksM
 }
 
 /** Pools a park belongs to in a month: national, its subsystem and, if any, its local bottleneck. */
-export function poolsOf(park: Conjunto, parks: ParksFile | null, month: string): string[] {
+function poolsOf(park: Conjunto, parks: ParksFile | null, month: string): string[] {
   const local = parks?.parks[park.id]?.localPool[month];
   return ["BR", `R:${park.region}`, ...(local ? [local] : [])];
 }
@@ -109,7 +109,7 @@ export function bySeverity(a: ParkNow, b: ParkNow): number {
 
 // ---------------------------------------------------------------- decisions feed
 
-export type FeedKind = "reduce" | "urgent" | "reinforcement" | "dayahead" | "revision";
+type FeedKind = "reduce" | "urgent" | "reinforcement" | "dayahead" | "revision";
 
 export interface FeedItem {
   id: string;

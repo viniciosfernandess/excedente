@@ -1,5 +1,5 @@
-import { energy, percent } from "../lib/format";
-import type { HourRow } from "../solution/types";
+import { energy, percent } from "../shared/format";
+import type { HourRow } from "./data/types";
 import { liveOf } from "./ops";
 
 /**
