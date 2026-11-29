@@ -16,6 +16,8 @@ export interface CameraShot {
   position: [number, number, number];
   target: [number, number, number];
   duration: number;
+  /** Narrowest aspect at which the shot still fits; narrower screens back the camera away (default FRAMED_ASPECT). */
+  framedAspect?: number;
 }
 
 interface Flight {
@@ -27,6 +29,10 @@ interface Flight {
   elapsed: number;
 }
 
+/** Shots are framed for a wide screen; on a narrower one (a phone held upright) the camera backs away along the same
+ * line of sight until the country fits the width again. */
+const FRAMED_ASPECT = 1.3;
+
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 /** Animates the default camera controls towards the requested shot; any user drag cancels the flight. */
@@ -37,11 +43,14 @@ export function CameraRig({ shot }: { shot: CameraShot | null }) {
 
   useEffect(() => {
     if (!shot || !controls) return;
+    const toTarget = new Vector3(...shot.target);
+    const aspect = "aspect" in camera ? (camera.aspect as number) : FRAMED_ASPECT;
+    const backAway = Math.max(1, (shot.framedAspect ?? FRAMED_ASPECT) / aspect);
     flight.current = {
       fromPosition: camera.position.clone(),
       fromTarget: controls.target.clone(),
-      toPosition: new Vector3(...shot.position),
-      toTarget: new Vector3(...shot.target),
+      toPosition: new Vector3(...shot.position).sub(toTarget).multiplyScalar(backAway).add(toTarget),
+      toTarget,
       duration: shot.duration,
       elapsed: 0,
     };

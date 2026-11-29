@@ -216,7 +216,7 @@ export function MapScene({
         />
       )}
       {children}
-      <MapControls makeDefault enableDamping dampingFactor={0.08} minDistance={0.6} maxDistance={110} maxPolarAngle={1.38} screenSpacePanning={false} />
+      <MapControls makeDefault enableDamping dampingFactor={0.08} minDistance={0.6} maxDistance={200} maxPolarAngle={1.38} screenSpacePanning={false} />
       <CameraRig shot={shot} />
       <EffectComposer>
         <Bloom mipmapBlur intensity={0.7} luminanceThreshold={0.42} luminanceSmoothing={0.3} radius={0.65} />

@@ -69,21 +69,22 @@ export function TopBar({ stage, presenting, onSelectStage, onStart, onExit, onOv
           >
             ›
           </button>
-          <button className="btn btn--ghost" onClick={onExit}>
-            Sair da apresentação
+          <button className="btn btn--ghost" onClick={onExit} aria-label="Sair da apresentação">
+            ✕<span className="btn__label"> Sair da apresentação</span>
           </button>
         </div>
       ) : (
         <div className="topbar__actions">
           {stage !== "panorama" && (
             <button className="btn btn--ghost" type="button" onClick={onOverview}>
-              {stage === "inicio" ? "◎ Visão do Brasil" : "⌂ Central"}
+              {stage === "inicio" ? "◎" : "⌂"}
+              <span className="btn__label">{stage === "inicio" ? "Visão do Brasil" : "Central"}</span>
             </button>
           )}
           <div className="stage-menu" ref={menuRef}>
             <button className="btn btn--ghost" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
               <span className="stage-menu__index">{current.index}</span>
-              {current.title}
+              <span className="stage-menu__title">{current.title}</span>
               <span className="stage-menu__chevron" aria-hidden>
                 ▾
               </span>
@@ -110,8 +111,8 @@ export function TopBar({ stage, presenting, onSelectStage, onStart, onExit, onOv
               </ul>
             )}
           </div>
-          <button className="btn btn--primary" type="button" onClick={onStart}>
-            ▶ Iniciar apresentação
+          <button className="btn btn--primary" type="button" onClick={onStart} aria-label="Iniciar apresentação">
+            ▶<span className="btn__label">Iniciar apresentação</span>
           </button>
         </div>
       )}
