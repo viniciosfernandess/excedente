@@ -4,6 +4,7 @@
   POST /api/live/run             {"preset": id} -> {"job": id}; one run at a time, a short queue behind it
   GET  /api/live/job/<id>        status, progress lines and, when done, the result
   GET  /<anything else>          a file of dist/ (404 for a missing file, index.html for other unknown paths)
+  HEAD                           the same answers as GET, without the body
 
 Safety: the Claude key is read on the server only (ANTHROPIC_API_KEY, never sent to the page or logged); the live
 runs have their own ledger and budget (LIVE_BUDGET_USD, default 2.00; over it the heuristic architect takes over);
@@ -116,7 +117,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def do_GET(self) -> None:
         path = self.path.split("?", 1)[0]
@@ -131,6 +133,9 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/api/"):
             return self._json({"error": "rota desconhecida"}, HTTPStatus.NOT_FOUND)
         self._static(path)
+
+    def do_HEAD(self) -> None:  # same answer as GET without the body, for uptime checks and link previews
+        self.do_GET()
 
     def do_POST(self) -> None:
         if self.path.split("?", 1)[0] != "/api/live/run":
@@ -157,13 +162,13 @@ class Handler(BaseHTTPRequestHandler):
             if PurePosixPath(path).suffix:  # a missing file (data, script, image): say so instead of serving the page
                 return self.send_error(HTTPStatus.NOT_FOUND)
             target = DIST / "index.html"
-        body = target.read_bytes()
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", mimetypes.guess_type(target.name)[0] or "application/octet-stream")
-        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Length", str(target.stat().st_size))
         self.send_header("Cache-Control", "public, max-age=3600" if "/assets/" in path else "no-cache")
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(target.read_bytes())
 
 
 def main() -> None:
