@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { energy, money, percent, pricePerMwh } from "../shared/format";
+import { energy, money, percent, power, pricePerMwh } from "../shared/format";
 import { dateOf, monthOf, useMonthFile } from "../software/data/load";
 import { OFFER_COLOR, OFFER_HINT, OFFER_LABEL, poolLabel, REGION_NAME } from "../software/data/labels";
 import { useFollowReplay } from "../software/data/replay";
@@ -163,8 +163,8 @@ export function ClientApp() {
           <span className="c-badge">Empresa simulada</span>
           <h1>{client.kind_label}</h1>
           <p>
-            Região da subestação {client.substation} ({client.uf}) · {REGION_NAME[client.region]} · consumo normal ~{client.base_mw} MW · até{" "}
-            {client.flex_mw} MW flexíveis{client.municipalities > 0 ? ` · ${client.municipalities} municípios` : ""} · base: {client.source}
+            Região da subestação {client.substation} ({client.uf}) · {REGION_NAME[client.region]} · consumo normal ~{power(client.base_mw)} · até{" "}
+            {power(client.flex_mw)} flexíveis{client.municipalities > 0 ? ` · ${client.municipalities} municípios` : ""} · base: {client.source}
           </p>
         </div>
         <div className="c-profile__stats">
@@ -178,7 +178,7 @@ export function ClientApp() {
         <div className="c-urgent">
           <strong>Oferta urgente agora</strong> · a rede travou em {label(nowUrgent[0]!.pool)}. Energia presa na sua região a{" "}
           {pricePerMwh(data.overview.prices.urgent)}.{" "}
-          {client.auto ? `Sua regra automática aceita até ${client.auto.max_mw} MW.` : "Sua operação precisa de aviso na véspera: ofertas de última hora não chegam a você."}
+          {client.auto ? `Sua regra automática aceita até ${power(client.auto.max_mw)}.` : "Sua operação precisa de aviso na véspera: ofertas de última hora não chegam a você."}
         </div>
       )}
 
@@ -301,7 +301,7 @@ export function ClientApp() {
               {client.auto ? (
                 <p>
                   Ligado · aceita se o preço for até {percent(client.auto.max_price, 0)} da referência ({pricePerMwh(client.auto.max_price * reference)}), até{" "}
-                  {client.auto.max_mw} MW.
+                  {power(client.auto.max_mw)}.
                 </p>
               ) : (
                 <p className="c-muted">Desligado. A operação só se ajusta com aviso na véspera, então não pega travas de última hora.</p>
@@ -321,7 +321,7 @@ export function ClientApp() {
             <div className="c-rule">
               <h3>Capacidade flexível</h3>
               <p>
-                Até {client.flex_mw} MW além do consumo normal, por até {client.daily_hours} h por dia,{" "}
+                Até {power(client.flex_mw)} além do consumo normal, por até {client.daily_hours} h por dia,{" "}
                 {client.hours.every(Boolean) ? "a qualquer hora" : `em ${client.hours.filter(Boolean).length} das 24 horas do dia`}; consome{" "}
                 {percent(client.reliability, 0)} do que aceita.
               </p>
