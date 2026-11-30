@@ -3,7 +3,8 @@
   GET  /api/live/health          whether live runs are on, presets, whether Claude is on, spending against the budget
   POST /api/live/run             {"preset": id} -> {"job": id}; one run at a time, a short queue behind it
   GET  /api/live/job/<id>        status, progress lines and, when done, the result
-  GET  /<anything else>          a file of dist/ (404 for a missing file, index.html for other unknown paths)
+  GET  /<anything else>          a file of dist/, or a folder's index.html (404 for a missing file, index.html for
+                                 other unknown paths); byte ranges are answered, so video plays on Safari
   HEAD                           the same answers as GET, without the body
 
 Safety: the Claude key is read on the server only (ANTHROPIC_API_KEY, never sent to the page or logged); the live
@@ -27,7 +28,7 @@ import uuid
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import PurePosixPath
-from typing import Dict, Optional
+from typing import Dict, Optional, Tuple, Union
 
 from ..config import ROOT
 from ..outcome.architect import ClaudeArchitect, HeuristicArchitect, spent_usd
@@ -37,6 +38,7 @@ DIST = ROOT / "dist"
 QUEUE_MAX = 4
 COOLDOWN_S = 60
 MAX_JOBS_KEPT = 40
+CHUNK = 1 << 20  # bytes per write when streaming a file
 BUDGET_USD = float(os.environ.get("LIVE_BUDGET_USD", "2.00"))
 LIVE_RUNS = os.environ.get("LIVE_RUNS") == "1"
 
@@ -158,17 +160,60 @@ class Handler(BaseHTTPRequestHandler):
 
     def _static(self, path: str) -> None:
         target = (DIST / path.lstrip("/")).resolve()
-        if not target.is_relative_to(DIST.resolve()) or not target.is_file():
+        inside = target.is_relative_to(DIST.resolve())
+        if inside and target.is_dir() and (target / "index.html").is_file():  # a page of its own, e.g. /apresentacao
+            target = target / "index.html"
+        if not inside or not target.is_file():
             if PurePosixPath(path).suffix:  # a missing file (data, script, image): say so instead of serving the page
                 return self.send_error(HTTPStatus.NOT_FOUND)
             target = DIST / "index.html"
-        self.send_response(HTTPStatus.OK)
+        size = target.stat().st_size
+        start, end = 0, size - 1
+        part = self._range(size)
+        if part == "invalid":
+            self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.send_header("Content-Length", "0")
+            return self.end_headers()
+        if part:
+            start, end = part
+        self.send_response(HTTPStatus.PARTIAL_CONTENT if part else HTTPStatus.OK)
         self.send_header("Content-Type", mimetypes.guess_type(target.name)[0] or "application/octet-stream")
-        self.send_header("Content-Length", str(target.stat().st_size))
+        self.send_header("Content-Length", str(end - start + 1))
+        self.send_header("Accept-Ranges", "bytes")
+        if part:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
         self.send_header("Cache-Control", "public, max-age=3600" if "/assets/" in path else "no-cache")
         self.end_headers()
-        if self.command != "HEAD":
-            self.wfile.write(target.read_bytes())
+        if self.command == "HEAD":
+            return
+        with target.open("rb") as f:  # streamed in chunks: the presentation video is far too big to hold in memory
+            f.seek(start)
+            left = end - start + 1
+            while left > 0:
+                chunk = f.read(min(CHUNK, left))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                left -= len(chunk)
+
+    def _range(self, size: int) -> Union[None, str, Tuple[int, int]]:
+        """The single byte range asked for ("bytes=a-b", "bytes=a-", "bytes=-n"), None for the whole file, or
+        "invalid" when it lies outside the file. Safari only plays video when the server answers ranges."""
+        header = self.headers.get("Range", "")
+        if not header.startswith("bytes=") or "," in header:
+            return None
+        first, _, last = header[6:].strip().partition("-")
+        try:
+            if first:
+                start, end = int(first), int(last) if last else size - 1
+            else:  # the last n bytes
+                start, end = max(0, size - int(last)), size - 1
+        except ValueError:
+            return None
+        if start >= size or start > end:
+            return "invalid"
+        return start, min(end, size - 1)
 
 
 def main() -> None:
