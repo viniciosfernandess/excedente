@@ -38,10 +38,25 @@ function periodHours({ start, end }: Dataset["summary"]["period"]): number {
   return days * 24;
 }
 
+/** The stage a link opens on: "?etapa=aovivo" or "?etapa=06" (any stage id or number); the first stage otherwise. */
+function linkedStage(): StageId {
+  const wanted = new URLSearchParams(window.location.search).get("etapa");
+  return STAGES.find((s) => s.id === wanted || s.index === wanted?.padStart(2, "0"))?.id ?? "inicio";
+}
+
+/** Keeps "?etapa=" in the address on the current stage, so the address can be shared and survives a reload. */
+function linkStage(id: StageId): void {
+  const url = new URL(window.location.href);
+  if (id === "inicio") url.searchParams.delete("etapa");
+  else url.searchParams.set("etapa", id);
+  window.history.replaceState(null, "", url);
+}
+
 function MapStage({ data }: { data: Dataset }) {
   const { plants, conjuntos, states, summary } = data;
-  const [stage, setStage] = useState<StageId>("inicio");
-  const [presenting, setPresenting] = useState(false);
+  const [stage, setStage] = useState<StageId>(linkedStage);
+  // A link straight to a later stage opens inside the presentation, with its stage bar.
+  const [presenting, setPresenting] = useState(() => linkedStage() !== "inicio");
   const [transitionKey, setTransitionKey] = useState(0);
   const [userFilters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   // The national panorama always shows everything; the user's filters come back on the first stage.
@@ -59,13 +74,15 @@ function MapStage({ data }: { data: Dataset }) {
   const [shot, setShot] = useState<CameraShot | null>(null);
 
   const fly = useCallback((next: Omit<CameraShot, "key">) => setShot((prev) => ({ ...next, key: (prev?.key ?? 0) + 1 })), []);
-  useEffect(() => fly(OVERVIEW), [fly]);
+  // The opening shot only (the linked stage decides it); later stages fly in goToStage.
+  useEffect(() => fly(stage === "panorama" ? PANORAMA : OVERVIEW), [fly]);
 
   const goToStage = useCallback(
     (id: StageId) => {
       setSelection(null);
       setHover(null);
       setStage(id);
+      linkStage(id);
       setTransitionKey((key) => key + 1);
       if (id === "inicio" || id === "panorama") fly(id === "panorama" ? PANORAMA : { ...OVERVIEW, duration: 2.4 });
     },
