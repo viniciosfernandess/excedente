@@ -105,10 +105,13 @@ export function Player({ data, conjuntos, homeSignal }: { data: SolutionData; co
   const job = live.jobs[presetId];
   const busy = job && ["starting", "queued", "running"].includes(job.status);
 
-  useEffect(() => {
-    setT(first);
+  // Reset the clock in the click itself: an effect would run alongside the "reached the end" check below while
+  // t still held the previous moment's hour, and pause the new one whenever that hour lay past its end.
+  const selectPreset = (p: (typeof PRESETS)[number]) => {
+    setPresetId(p.id);
+    setT(p.day * 24 + p.hour);
     setPlaying(true);
-  }, [first]);
+  };
 
   useEffect(() => {
     if (!playing) return;
@@ -175,7 +178,7 @@ export function Player({ data, conjuntos, homeSignal }: { data: SolutionData; co
         </div>
         <div className="pl__presets" role="radiogroup" aria-label="Momento de 2026">
           {PRESETS.map((p) => (
-            <button key={p.id} role="radio" aria-checked={p.id === presetId} className={p.id === presetId ? "on" : ""} onClick={() => setPresetId(p.id)}>
+            <button key={p.id} role="radio" aria-checked={p.id === presetId} className={p.id === presetId ? "on" : ""} onClick={() => selectPreset(p)}>
               {p.title}
             </button>
           ))}

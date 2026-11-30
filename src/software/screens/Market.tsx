@@ -203,9 +203,10 @@ export function Market({ ctx }: { ctx: SoftwareContext }) {
                 <tr key={c.id}>
                   <td><strong>{c.name}</strong> <small className="muted">{c.uf}</small></td>
                   <td>{KIND_ICON[c.kind] ?? ""} {c.kind_label}</td>
-                  <td className="num">{c.flex_mw} MW</td>
-                  <td className="num">{rescued > 0 ? energy(rescued) : "—"}</td>
-                  <td className="num ok">{savings > 0 ? money(savings) : "—"}</td>
+                  <td className="num">{power(c.flex_mw)}</td>
+                  {/* Today's purchases come from the month's meter file (~10 MB): until it arrives, say so rather than "—". */}
+                  <td className="num">{rescued > 0 ? energy(rescued) : meter ? "—" : <span className="muted">carregando…</span>}</td>
+                  <td className="num ok">{savings > 0 ? money(savings) : meter ? "—" : <span className="muted">carregando…</span>}</td>
                   <td>
                     <a className="sw-link" href={`${import.meta.env.BASE_URL}cliente.html?client=${c.id}&t=${t}`} target="_blank" rel="noreferrer">abrir ↗</a>
                   </td>

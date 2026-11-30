@@ -3,7 +3,7 @@
   GET  /api/live/health          whether live runs are on, presets, whether Claude is on, spending against the budget
   POST /api/live/run             {"preset": id} -> {"job": id}; one run at a time, a short queue behind it
   GET  /api/live/job/<id>        status, progress lines and, when done, the result
-  GET  /<anything else>          a file of dist/ (index.html for unknown paths)
+  GET  /<anything else>          a file of dist/ (404 for a missing file, index.html for other unknown paths)
 
 Safety: the Claude key is read on the server only (ANTHROPIC_API_KEY, never sent to the page or logged); the live
 runs have their own ledger and budget (LIVE_BUDGET_USD, default 2.00; over it the heuristic architect takes over);
@@ -25,6 +25,7 @@ import traceback
 import uuid
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import PurePosixPath
 from typing import Dict, Optional
 
 from ..config import ROOT
@@ -153,6 +154,8 @@ class Handler(BaseHTTPRequestHandler):
     def _static(self, path: str) -> None:
         target = (DIST / path.lstrip("/")).resolve()
         if not target.is_relative_to(DIST.resolve()) or not target.is_file():
+            if PurePosixPath(path).suffix:  # a missing file (data, script, image): say so instead of serving the page
+                return self.send_error(HTTPStatus.NOT_FOUND)
             target = DIST / "index.html"
         body = target.read_bytes()
         self.send_response(HTTPStatus.OK)
