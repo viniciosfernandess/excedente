@@ -92,7 +92,8 @@ export function Software({ data, conjuntos, t, homeSignal, replay = false, liveR
   const live = useLive();
   const liveMonth = useMonthFile<LiveMonthFile>("live", month);
   const [period, setPeriod] = useState<Period>("today");
-  const tomorrowMonth = monthOf(start, t + 24);
+  // On the last day of the replay there is no tomorrow to load (no file past October).
+  const tomorrowMonth = t + 24 < data.overview.period.hours ? monthOf(start, t + 24) : null;
   const recordedNextHours = useMonthFile<HoursFile>("hours", tomorrowMonth);
   const recordedNextOffers = useMonthFile<Offer[]>("offers", tomorrowMonth);
   const nextHours = useMemo(() => overlayHours(recordedNextHours, liveRun), [recordedNextHours, liveRun]);
