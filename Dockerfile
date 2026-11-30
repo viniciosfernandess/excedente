@@ -14,7 +14,7 @@ RUN npm run build
 FROM python:3.9-slim
 ARG DATA_URL=https://github.com/viniciosfernandess/excedente/releases/download/live-data-v1/live-data.tar.gz
 # The presentation video (/apresentacao, linked from nowhere on the site) is a release asset too, kept out of git.
-ARG VIDEO_URL=https://github.com/viniciosfernandess/excedente/releases/download/apresentacao-v1/video.mp4
+ARG VIDEO_URL=https://github.com/viniciosfernandess/excedente/releases/download/apresentacao-v2/video.mp4
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
