@@ -6,6 +6,7 @@ import type { Conjunto } from "../shared/ons";
 import { ENGINE_ORDER } from "../software/context";
 import { describeChange } from "../software/screens/Forecasts";
 import { Software } from "../software/Software";
+import { track } from "./track";
 
 /** Moments of the 2026 replay where a lot happens, each played for a stretch of hours. */
 const PRESETS: { id: string; title: string; hint: string; day: number; hour: number; hours: number }[] = [
@@ -108,10 +109,13 @@ export function Player({ data, conjuntos, homeSignal }: { data: SolutionData; co
   // Reset the clock in the click itself: an effect would run alongside the "reached the end" check below while
   // t still held the previous moment's hour, and pause the new one whenever that hour lay past its end.
   const selectPreset = (p: (typeof PRESETS)[number]) => {
+    track("preset", p.id);
     setPresetId(p.id);
     setT(p.day * 24 + p.hour);
     setPlaying(true);
   };
+
+  useEffect(() => track("open", presetId), []); // once, when the stage opens
 
   useEffect(() => {
     if (!playing) return;
@@ -138,7 +142,13 @@ export function Player({ data, conjuntos, homeSignal }: { data: SolutionData; co
       <Software data={data} conjuntos={conjuntos} t={t} homeSignal={homeSignal} replay liveRun={liveRun} />
       <div className="pl" role="region" aria-label="Reprodução do software">
         <div className="pl__controls">
-          <button className="pl__play" onClick={() => (t >= last ? (setT(first), setPlaying(true)) : setPlaying(!playing))} aria-label={playing ? "Pausar" : "Rodar"}>
+          <button className="pl__play" onClick={() => {
+              if (!playing) track("play", presetId);
+              if (t >= last) {
+                setT(first);
+                setPlaying(true);
+              } else setPlaying(!playing);
+            }} aria-label={playing ? "Pausar" : "Rodar"}>
             {playing ? "❚❚" : t >= last ? "↺" : "▶"}
           </button>
           <div className="pl__clock">
@@ -160,11 +170,17 @@ export function Player({ data, conjuntos, homeSignal }: { data: SolutionData; co
             aria-label="Hora da reprodução"
           />
           {liveEnabled === false ? (
-            <button className="pl__live pl__live--off" onClick={() => setOffNotice(!offNotice)} aria-expanded={offNotice}>
+            <button className="pl__live pl__live--off" onClick={() => {
+              if (!offNotice) track("live", presetId);
+              setOffNotice(!offNotice);
+            }} aria-expanded={offNotice}>
               ⚡ ao vivo desencaixado
             </button>
           ) : (
-            <button className="pl__live" onClick={() => live.start(presetId)} disabled={busy || liveEnabled === null} title="Treina os modelos, chama o Claude e roda o mercado de novo para este período, no servidor">
+            <button className="pl__live" onClick={() => {
+              track("live", presetId);
+              live.start(presetId);
+            }} disabled={busy || liveEnabled === null} title="Treina os modelos, chama o Claude e roda o mercado de novo para este período, no servidor">
               {busy ? "rodando…" : liveRun ? "↻ refazer ao vivo" : "⚡ refazer ao vivo"}
             </button>
           )}

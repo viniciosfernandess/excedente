@@ -3,6 +3,8 @@
   GET  /api/live/health          whether live runs are on, presets, whether Claude is on, spending against the budget
   POST /api/live/run             {"preset": id} -> {"job": id}; one run at a time, a short queue behind it
   GET  /api/live/job/<id>        status, progress lines and, when done, the result
+  POST /api/track                {"event", "preset"?, "visitor", "internal"?} -> 204; one line in the server log
+                                 (Railway logs, prefix "[visita]") each time someone opens or uses stage 06
   GET  /<anything else>          a file of dist/, or a folder's index.html (404 for a missing file, index.html for
                                  other unknown paths); byte ranges are answered, so video plays on Safari
   HEAD                           the same answers as GET, without the body
@@ -17,6 +19,7 @@ they are off unless LIVE_RUNS=1; without them the server only serves the site (s
 Run: PORT=8787 LIVE_RUNS=1 .venv/bin/python -m engine.live.server
 """
 
+import hashlib
 import json
 import mimetypes
 import os
@@ -25,10 +28,11 @@ import threading
 import time
 import traceback
 import uuid
+from datetime import datetime, timedelta, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import PurePosixPath
-from typing import Dict, Optional, Tuple, Union
+from typing import Dict, List, Optional, Tuple, Union
 
 from ..config import ROOT
 from ..outcome.architect import ClaudeArchitect, HeuristicArchitect, spent_usd
@@ -39,6 +43,9 @@ QUEUE_MAX = 4
 COOLDOWN_S = 60
 MAX_JOBS_KEPT = 40
 CHUNK = 1 << 20  # bytes per write when streaming a file
+TRACK_EVENTS = {"open": "abriu a etapa 06", "preset": "trocou o momento", "play": "deu play", "live": "clicou em refazer ao vivo"}
+TRACK_PER_MIN = 30  # visit lines per client address per minute; past it they are dropped
+BRT = timezone(timedelta(hours=-3))
 BUDGET_USD = float(os.environ.get("LIVE_BUDGET_USD", "2.00"))
 LIVE_RUNS = os.environ.get("LIVE_RUNS") == "1"
 
@@ -104,6 +111,35 @@ class Jobs:
 
 
 JOBS: Optional[Jobs] = None
+TRACK_SEEN: Dict[str, List[float]] = {}
+TRACK_LOCK = threading.Lock()
+
+
+def track(payload: Dict, client: str, agent: str) -> None:
+    """Prints one "[visita]" line for an event of stage 06. Only known values are kept; the address goes out as a
+    short hash (enough to tell visitors apart, not to recover it) and the browser only as phone or computer."""
+    event, preset, visitor = payload.get("event"), payload.get("preset"), payload.get("visitor")
+    if event not in TRACK_EVENTS:
+        return
+    now = time.time()
+    with TRACK_LOCK:
+        recent = [s for s in TRACK_SEEN.get(client, []) if now - s < 60]
+        if len(recent) >= TRACK_PER_MIN:
+            return
+        TRACK_SEEN[client] = recent + [now]
+        if len(TRACK_SEEN) > 5000:  # forget idle addresses
+            for key in [k for k, v in TRACK_SEEN.items() if now - v[-1] >= 60]:
+                TRACK_SEEN.pop(key, None)
+    parts = [
+        f"[visita] {datetime.now(BRT):%d/%m %H:%M:%S}",
+        TRACK_EVENTS[event] + (f" · {preset}" if preset in PRESETS else ""),
+        f"visitante {visitor}" if isinstance(visitor, str) and len(visitor) == 8 and visitor.isalnum() else "visitante ?",
+        f"rede {hashlib.sha256(client.encode()).hexdigest()[:6]}",
+        "celular" if "Mobi" in agent else "computador",
+    ]
+    if payload.get("internal") is True:
+        parts.append("INTERNO")
+    print(" · ".join(parts), flush=True)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -140,20 +176,27 @@ class Handler(BaseHTTPRequestHandler):
         self.do_GET()
 
     def do_POST(self) -> None:
-        if self.path.split("?", 1)[0] != "/api/live/run":
+        path = self.path.split("?", 1)[0]
+        if path not in ("/api/live/run", "/api/track"):
             return self._json({"error": "rota desconhecida"}, HTTPStatus.NOT_FOUND)
-        if JOBS is None:
-            return self._json({"error": "execuções ao vivo desligadas neste servidor"}, HTTPStatus.SERVICE_UNAVAILABLE)
         length = int(self.headers.get("Content-Length") or 0)
         if length > 1024:
             return self._json({"error": "pedido grande demais"}, HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
         try:
-            preset = json.loads(self.rfile.read(length) or b"{}").get("preset")
-        except (ValueError, AttributeError):
-            preset = None
+            payload = json.loads(self.rfile.read(length) or b"{}")
+            payload = payload if isinstance(payload, dict) else {}
+        except ValueError:
+            payload = {}
+        client = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
+        if path == "/api/track":
+            track(payload, client, self.headers.get("User-Agent", ""))
+            self.send_response(HTTPStatus.NO_CONTENT)
+            return self.end_headers()
+        if JOBS is None:
+            return self._json({"error": "execuções ao vivo desligadas neste servidor"}, HTTPStatus.SERVICE_UNAVAILABLE)
+        preset = payload.get("preset")
         if preset not in PRESETS:
             return self._json({"error": "período desconhecido"}, HTTPStatus.BAD_REQUEST)
-        client = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
         out = JOBS.submit(preset, client)
         status = out.pop("status", HTTPStatus.ACCEPTED if "job" in out else HTTPStatus.BAD_REQUEST)
         self._json(out, status)
