@@ -6,7 +6,7 @@
   POST /api/track                {"event", "preset"?, "visitor", "internal"?} -> 204; one line in the server log
                                  (Railway logs, prefix "[visita]") each time someone opens or uses stage 06
   GET  /<anything else>          a file of dist/, or a folder's index.html (404 for a missing file, index.html for
-                                 other unknown paths); byte ranges are answered, so video plays on Safari
+                                 other unknown paths); byte ranges are answered
   HEAD                           the same answers as GET, without the body
 
 Safety: the Claude key is read on the server only (ANTHROPIC_API_KEY, never sent to the page or logged); the live
@@ -204,7 +204,7 @@ class Handler(BaseHTTPRequestHandler):
     def _static(self, path: str) -> None:
         target = (DIST / path.lstrip("/")).resolve()
         inside = target.is_relative_to(DIST.resolve())
-        if inside and target.is_dir() and (target / "index.html").is_file():  # a page of its own, e.g. /apresentacao
+        if inside and target.is_dir() and (target / "index.html").is_file():  # a folder with a page of its own
             target = target / "index.html"
         if not inside or not target.is_file():
             if PurePosixPath(path).suffix:  # a missing file (data, script, image): say so instead of serving the page
@@ -230,7 +230,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         if self.command == "HEAD":
             return
-        with target.open("rb") as f:  # streamed in chunks: the presentation video is far too big to hold in memory
+        with target.open("rb") as f:  # streamed in chunks, so large files never sit in memory
             f.seek(start)
             left = end - start + 1
             while left > 0:
@@ -242,7 +242,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _range(self, size: int) -> Union[None, str, Tuple[int, int]]:
         """The single byte range asked for ("bytes=a-b", "bytes=a-", "bytes=-n"), None for the whole file, or
-        "invalid" when it lies outside the file. Safari only plays video when the server answers ranges."""
+        "invalid" when it lies outside the file."""
         header = self.headers.get("Range", "")
         if not header.startswith("bytes=") or "," in header:
             return None

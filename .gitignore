@@ -20,6 +20,3 @@ __pycache__/
 .claude/
 tsconfig.tsbuildinfo
 *.pyc
-
-# The presentation video is a release asset (Dockerfile); a local copy is for testing only
-public/apresentacao/video.mp4
