@@ -13,16 +13,12 @@ RUN npm run build
 
 FROM python:3.9-slim
 ARG DATA_URL=https://github.com/viniciosfernandess/excedente/releases/download/live-data-v1/live-data.tar.gz
-# The presentation video (/apresentacao, linked from nowhere on the site) is a release asset too, kept out of git.
-ARG VIDEO_URL=https://github.com/viniciosfernandess/excedente/releases/download/apresentacao-v2/video.mp4
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 RUN curl -fsSL "$DATA_URL" | tar -xz -C /app
-# Downloaded before the site is copied in, so this layer stays cached; COPY below merges dist/ around it.
-RUN mkdir -p dist/apresentacao && curl -fsSL "$VIDEO_URL" -o dist/apresentacao/video.mp4
 COPY engine engine
 COPY --from=web /app/dist dist
 ENV PYTHONUNBUFFERED=1
